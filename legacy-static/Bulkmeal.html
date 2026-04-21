@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KINETIC | BULK MODE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#410002",
+                        "tertiary-fixed": "#79ff5b",
+                        "surface-bright": "#393939",
+                        "secondary": "#aeecff",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "surface-container": "#1f1f1f",
+                        "on-secondary-container": "#005b6c",
+                        "primary": "#ffb4ab",
+                        "tertiary-container": "#1da800",
+                        "outline": "#ae8883",
+                        "on-tertiary-fixed": "#022100",
+                        "primary-container": "#ff544b",
+                        "on-surface-variant": "#e7bcb8",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e2e2e2",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#003641",
+                        "primary-fixed": "#ffdad6",
+                        "on-surface": "#e2e2e2",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#c00014",
+                        "surface-container-low": "#1b1b1b",
+                        "secondary-fixed-dim": "#00d9ff",
+                        "secondary-fixed": "#aeecff",
+                        "outline-variant": "#5e3f3c",
+                        "on-primary-fixed-variant": "#93000c",
+                        "on-secondary-fixed-variant": "#004e5d",
+                        "on-primary-container": "#5c0005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed": "#001f26",
+                        "inverse-on-surface": "#303030",
+                        "on-tertiary-container": "#043200",
+                        "on-background": "#e2e2e2",
+                        "surface": "#131313",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "on-primary": "#690006",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "tertiary": "#2ae500",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "surface-container-highest": "#353535",
+                        "on-tertiary": "#053900",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#ffb4ab",
+                        "secondary-container": "#00d9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(24px)
+        }
+
+        .kinetic-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 49, 49, 0.15) 0%, transparent 70%)
+        }
+
+        .perspective-1000 {
+            perspective: 1000px
+        }
+
+        .card-tilt {
+            transform: rotatey(-5deg) rotatex(2deg);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)
+        }
+
+        .card-tilt:hover {
+            transform: rotatey(0deg) rotatex(0deg) scale(1.05)
+        }
+
+        .grain {
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAJxTuinpgIAblN5g4GAbQvsBh-HM4HWRE7JucKhKDl2d8bXlVG4XP3v6_6e3TAyk9dfIVqcoThSCALYuoeYd35deEgVLIw5G3XZmwiaHbNPVumtSr8yFq_wEppEiRvNpMAMYQRK9zDdFoLpEjMChA4ysFI4qFPXQ3BcyUuHe9Faws1dnY_Xj1A-5deCgtytNwpVB7cywmOKERIF1q8LwTKOoBDylORyxCrep-Gi5iwAf4F4CKWQXPIlsX3csJ8ZZ_18NUtArq4AbQ)
+        }
+
+        /* New Showcase Animations */
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateY(12deg) rotateX(6deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotateY(15deg) rotateX(8deg);
+            }
+        }
+
+        @keyframes rotate-slow {
+            0% {
+                transform: rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .hero-image-container {
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), filter 1s ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        .hero-image-inactive {
+            opacity: 0;
+            transform: scale(0.8) translateZ(-100px);
+            filter: blur(10px) brightness(0.5);
+            pointer-events: none;
+        }
+
+        .hero-image-active {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            filter: blur(0) brightness(1);
+        }
+
+        .floating-3d {
+            animation: float-y 6s ease-in-out infinite;
+        }
+
+        .hero-showcase:hover .floating-3d {
+            animation-play-state: paused;
+        }
+
+        .hero-showcase:hover .hero-image-active {
+            transform: scale(1.05) rotateY(0deg) rotateX(0deg);
+        }
+
+        .dynamic-bg-glow {
+            transition: background-color 2s ease;
+        }
+
+        .text-fade {
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .text-fade-inactive {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .text-fade-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Support Systems Styles */
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .ai-chat-btn {
+            background: #7C3AED;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .chat-window {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 101;
+        }
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-white"
+    data-mode="connect">
+    <div class="fixed inset-0 grain z-50"></div>
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/[0.05] backdrop-blur-2xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)]">
+        <div class="flex items-center justify-between w-full px-8 py-4 max-w-screen-2xl mx-auto">
+            <div class="flex-shrink-0 w-32 hidden md:block"></div>
+            
+            <nav class="hidden md:flex flex-1 justify-center items-center">
+                <div class="bg-white/5 px-6 py-2 rounded-full border border-white/10 backdrop-blur-md flex items-center gap-8 shadow-2xl">
+                    <a class="text-zinc-400 font-medium font-['Space_Grotesk'] text-xs tracking-[0.2em] uppercase hover:text-red-400 transition-colors duration-300" href="Gym.html">Home</a>
+                    <a class="text-zinc-400 font-medium font-['Space_Grotesk'] text-xs tracking-[0.2em] uppercase hover:text-red-400 transition-colors duration-300" href="bulk1.html">Protocol</a>
+                    <a class="text-red-500 font-black font-['Space_Grotesk'] text-xs tracking-[0.2em] uppercase transition-colors duration-300" href="Bulkmeal.html">Meals</a>
+                    <a class="text-zinc-400 font-medium font-['Space_Grotesk'] text-xs tracking-[0.2em] uppercase hover:text-red-400 transition-colors duration-300" href="supplements.html">Supps</a>
+                </div>
+            </nav>
+
+            <div class="flex-shrink-0 w-32 hidden md:flex justify-end">
+                <button class="bg-red-600 hover:bg-red-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(255,49,49,0.3)]">
+                    JOIN CLUB
+                </button>
+            </div>
+        </div>
+        <div class="bg-gradient-to-b from-red-600/10 to-transparent h-[2px]"></div>
+    </header>
+    <main class="relative pt-24 pb-32 overflow-hidden">
+        <!-- Dynamic Cinematic Background Lighting -->
+        <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/10 blur-[120px] -z-10 rounded-full dynamic-bg-glow"
+            id="dynamic-glow-1"></div>
+        <div class="absolute bottom-1/4 right-0 w-[800px] h-[800px] bg-primary-container/5 blur-[150px] -z-10 rounded-full dynamic-bg-glow"
+            id="dynamic-glow-2"></div>
+        <!-- Hero Section -->
+        <section
+            class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center min-h-[716px] hero-showcase"
+            id="hero-showcase">
+            <div class="relative z-10">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-primary" id="badge-text">BULK MODE
+                        ACTIVE</span>
+                </div>
+                <div class="relative h-64 md:h-80 flex flex-col justify-center">
+                    <!-- Content Slides -->
+                    <div class="slide-content absolute inset-0 text-fade text-fade-active" data-index="0">
+                        <h1
+                            class="font-headline text-7xl md:text-8xl font-black italic leading-[0.9] tracking-tighter mb-8 uppercase">
+                            BUILD MASS.<br />
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-red-800">GET
+                                STRONG.</span>
+                        </h1>
+                    </div>
+                    <div class="slide-content absolute inset-0 text-fade text-fade-inactive" data-index="1">
+                        <h1
+                            class="font-headline text-7xl md:text-8xl font-black italic leading-[0.9] tracking-tighter mb-8 uppercase">
+                            CHICKEN.<br />
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-800">FUEL
+                                GAINS.</span>
+                        </h1>
+                    </div>
+                    <div class="slide-content absolute inset-0 text-fade text-fade-inactive" data-index="2">
+                        <h1
+                            class="font-headline text-7xl md:text-8xl font-black italic leading-[0.9] tracking-tighter mb-8 uppercase">
+                            PRIME BEEF.<br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-zinc-900">MAX
+                                RECOVERY.</span>
+                        </h1>
+                    </div>
+                    <div class="slide-content absolute inset-0 text-fade text-fade-inactive" data-index="3">
+                        <h1
+                            class="font-headline text-7xl md:text-8xl font-black italic leading-[0.9] tracking-tighter mb-8 uppercase">
+                            SMOOTHIE.<br />
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-red-900">CALORIC
+                                HIT.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mt-8">
+                    <div
+                        class="bg-surface-container-low p-6 border-l-4 border-primary-container relative group overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-primary-container/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <p class="text-zinc-500 font-bold uppercase tracking-tighter text-sm mb-1">Target Weight</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-black font-headline">75</span>
+                            <span class="text-xl font-bold text-zinc-600">KG</span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <span class="text-xs font-bold text-zinc-400">START: 60KG</span>
+                            <div class="flex-1 h-1 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="w-[60%] h-full bg-primary-container shadow-[0_0_10px_rgba(255,84,75,0.5)]">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low p-6 border-l-4 border-primary-container group overflow-hidden">
+                        <p class="text-zinc-500 font-bold uppercase tracking-tighter text-sm mb-1">Daily Surplus</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-black font-headline text-tertiary" id="dynamic-value">+800</span>
+                            <span class="text-xl font-bold text-zinc-600">KCAL</span>
+                        </div>
+                        <p class="mt-4 text-xs font-bold text-tertiary-fixed-dim uppercase tracking-widest">Growth Phase
+                            Optimized</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative flex justify-center items-center perspective-1000 h-[500px]">
+                <div class="absolute inset-0 kinetic-gradient rounded-full transition-all duration-1000"
+                    id="dynamic-gradient"></div>
+                <!-- 3D Image Showcase Container -->
+                <div class="relative w-80 h-96 transition-all duration-700">
+                    <!-- Slide 1: Mass Gainer -->
+                    <div class="hero-image-container hero-image-active absolute inset-0 floating-3d" data-index="0">
+                        <div
+                            class="relative w-full h-full bg-zinc-900 rounded-3xl overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-white/10 group">
+                            <img alt="KINETIC Mass Gainer"
+                                class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-1000"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOMRiHR7WmVMsImYI7_F5U5zdgujTPa4dguUKsgdE-JGOd5BEfbM_VQjSIbbGKIlfdC6afSQ-TaT3qyVqSSMAb8hNhQzCbaAmi0Ot6gxNQU-SxJaqUC-cHg92HizGujMARnjHRqU4s942008q7CdmKBHX_daC3qC4kZwzj4GTz-StPpWr9axeZLlX4X-wILK02RJfDHyj3Umtc47TjDLcizMh5lOClCvMIMvsTLUw9iJ4DwJfJ5Mf_pp5zgqxwu8vco9EzLLyrz08" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="font-headline font-black italic text-2xl tracking-tighter text-white">VULCAN
+                                    MASS</div>
+                                <div class="text-[10px] font-bold text-red-500 uppercase tracking-widest">Anabolic
+                                    Matrix v2.0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2: Chicken Pasta -->
+                    <div class="hero-image-container hero-image-inactive absolute inset-0 floating-3d" data-index="1">
+                        <div
+                            class="relative w-full h-full bg-zinc-900 rounded-3xl overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-white/10">
+                            <img alt="Chicken Pasta"
+                                class="w-full h-full object-cover brightness-75 hover:brightness-100 transition-all duration-1000"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiklxce7qRyK9IonZzsmuskzFDUavCRkUaEF4jFEWuHlaU1da5UWe2UCHUEs1VCV4NRKvPkDWcMwhjxH8A63HKPenNr0asS464hyL67D_T8Fb0MkDWkPF7aRBmXSOfQEbMBuH5OrL7VZN6xR-GZ2ibCgdizdSMZl2lur91PT4BAAtQHjrAPV7K1LmKxws5OScXn73PdosABEwxG7HkKl9Myd8a5SNO1OAekFzl91ys5hGLwk0go0bEGk2M6TJW3UgO3H31fWbgDog" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="font-headline font-black italic text-2xl tracking-tighter text-white">CREAMY
+                                    CARB LOAD</div>
+                                <div class="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Mass Builder
+                                    Series</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3: Beef Steak -->
+                    <div class="hero-image-container hero-image-inactive absolute inset-0 floating-3d" data-index="2">
+                        <div
+                            class="relative w-full h-full bg-zinc-900 rounded-3xl overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-white/10">
+                            <img alt="Beef Steak + Rice"
+                                class="w-full h-full object-cover brightness-75 hover:brightness-100 transition-all duration-1000"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM7oDF9shODEIxns1RkObolqHsxmNk3vjlEJ3Axd5_v8czg6RuBncBBix5Zqhoi1qd-5l7BnbF6QqYTImcKyAhbg-YeuKF8M9pYieX7Dk6e81TKoOzmqBVjIQJbtMttIpQtP2OQ-NWHzAVTBBOpAqGLeiOVuZ94xXm4XwkZye2JEel6eMnxBfhJzsftyOuhHhekqIXKVaxY19XkQLTMsbARzCVdOyj4xcLeckhSpqlYKasYco9wE3PC-AVKMvbNBYD8jmQ_3uT55c" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="font-headline font-black italic text-2xl tracking-tighter text-white">IRON
+                                    RESERVES</div>
+                                <div class="text-[10px] font-bold text-red-700 uppercase tracking-widest">High Protein
+                                    Matrix</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4: Smoothie -->
+                    <div class="hero-image-container hero-image-inactive absolute inset-0 floating-3d" data-index="3">
+                        <div
+                            class="relative w-full h-full bg-zinc-900 rounded-3xl overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.8)] border border-white/10">
+                            <img alt="High-Calorie Smoothie"
+                                class="w-full h-full object-cover brightness-75 hover:brightness-100 transition-all duration-1000"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB49FmvdiRCt2pyKe0cZGQXEAUs4kvDNGMUNdozIw2IKVHbxujXLmGQM-C-bDmgSwSh01vTzmYRXf7lJRicBswddL_jmAHbziS6S2hjqp4-pDFCkSfEj7ppHOeOcOcCnfNLOdgol6BIloK0qlA_bMjkzdFWLo7P6b4epBNYZXCNqww5LW3HOIKNbgrohcYrpYnBplpuLuSloY3wpl0_PNDmCx2g3G9QTsIY87KVokLe4eF4zRkkIvTsHma5iPEiZaCiBA7hjGsFBMQ" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="font-headline font-black italic text-2xl tracking-tighter text-white">
+                                    VITAMIN SURGE</div>
+                                <div class="text-[10px] font-bold text-pink-500 uppercase tracking-widest">Post-Workout
+                                    Recovery</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Energy Particles Decor -->
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-red-600/20 blur-2xl rounded-full"></div>
+                <div class="absolute bottom-20 -left-20 w-32 h-32 bg-red-600/10 blur-3xl rounded-full"></div>
+            </div>
+        </section>
+        <!-- Progress System -->
+        <section class="max-w-screen-2xl mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="md:col-span-2 bg-surface-container-lowest p-8 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h3 class="font-headline text-3xl font-black italic uppercase tracking-tighter">Strength
+                                Power Meter</h3>
+                            <p class="text-zinc-500 font-medium">Hypertrophy Index &amp; Force Output</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-5xl font-black font-headline text-primary-container">92%</span>
+                        </div>
+                    </div>
+                    <!-- Power Bar -->
+                    <div class="space-y-6">
+                        <div class="relative">
+                            <div
+                                class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">
+                                <span>Compound Lift Index</span>
+                                <span class="text-primary-container">+12.5% THIS WEEK</span>
+                            </div>
+                            <div class="h-4 bg-zinc-900 rounded-full p-1 overflow-hidden">
+                                <div
+                                    class="h-full w-[92%] bg-gradient-to-r from-red-900 via-primary-container to-red-400 rounded-full shadow-[0_0_20px_rgba(255,84,75,0.4)]">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-32 flex items-end gap-2">
+                            <!-- Simulated Graph -->
+                            <div class="flex-1 bg-zinc-800 h-[20%] rounded-t-sm"></div>
+                            <div class="flex-1 bg-zinc-800 h-[35%] rounded-t-sm"></div>
+                            <div class="flex-1 bg-zinc-800 h-[30%] rounded-t-sm"></div>
+                            <div class="flex-1 bg-zinc-700 h-[55%] rounded-t-sm"></div>
+                            <div class="flex-1 bg-zinc-700 h-[50%] rounded-t-sm"></div>
+                            <div class="flex-1 bg-primary-container/40 h-[75%] rounded-t-sm"></div>
+                            <div
+                                class="flex-1 bg-primary-container h-[100%] rounded-t-sm shadow-[0_0_15px_rgba(255,84,75,0.3)]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-high p-8 rounded-2xl flex flex-col justify-between border border-white/5">
+                    <div>
+                        <span class="material-symbols-outlined text-primary-container text-4xl mb-4">monitoring</span>
+                        <h3 class="font-headline text-2xl font-black italic uppercase tracking-tighter mb-2">Mass
+                            Velocity</h3>
+                        <p class="text-zinc-400 text-sm">Weekly weight gain trajectory optimized for lean tissue
+                            accumulation.</p>
+                    </div>
+                    <div class="mt-8">
+                        <div class="text-5xl font-black font-headline mb-2 text-white">0.8<span
+                                class="text-lg text-zinc-500 ml-2">KG/WK</span></div>
+                        <div class="h-1 bg-zinc-700 w-full rounded-full">
+                            <div class="h-full w-3/4 bg-tertiary shadow-[0_0_10px_rgba(42,229,0,0.4)]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Meal System: 'Bulk Mode' UI -->
+        <section class="max-w-screen-2xl mx-auto px-6 py-20 relative">
+            <div class="mb-12">
+                <h2 class="font-headline text-5xl font-black italic uppercase tracking-tighter mb-4">Fueling The Engine
+                </h2>
+                <p class="text-zinc-500 max-w-xl">10 Precision-engineered heavy meals for maximum caloric efficiency and
+                    recovery.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 perspective-1000">
+                <!-- Meal Card 1 -->
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group">
+                    <div class="relative h-48">
+                        <img alt="Mass Gainer Shake" class="w-full h-full object-cover"
+                            data-alt="Thick chocolate mass gainer shake in a shaker bottle with oats and peanut butter visible, dark moody background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyLshkBwx9Ds0lYJStFKGFZClXZIBNFEo580g3HAcR38wQlTIM96hQbm7rYvWX54uLKVNpcI4c_EZV6UMy8MpbpwAJ0dFotED2_H-iTnGCKebqbMU-9I5_yEvblZHHF_XLhV74D-KAZAv7tkrcq_hE03vt54sSdrTgPiGH_v-U45-bzYxBQlH3za45r6E6XDAMOFugEf8S4_nAxediY2qJk9CDy0KJSA_VyarS2BA_0803I3L7jWijf8ikecPbmP9eMhAA7F5ij4g" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            1200 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Mass
+                            Gainer Shake</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 60G</span>
+                            <span>CARB: 180G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 2 -->
+                <div
+                    class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group lg:translate-y-8">
+                    <div class="relative h-48">
+                        <img alt="Chicken Pasta" class="w-full h-full object-cover"
+                            data-alt="Large bowl of creamy chicken pasta with broccoli and parmesan cheese, overhead shot, warm restaurant lighting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiklxce7qRyK9IonZzsmuskzFDUavCRkUaEF4jFEWuHlaU1da5UWe2UCHUEs1VCV4NRKvPkDWcMwhjxH8A63HKPenNr0asS464hyL67D_T8Fb0MkDWkPF7aRBmXSOfQEbMBuH5OrL7VZN6xR-GZ2ibCgdizdSMZl2lur91PT4BAAtQHjrAPV7K1LmKxws5OScXn73PdosABEwxG7HkKl9Myd8a5SNO1OAekFzl91ys5hGLwk0go0bEGk2M6TJW3UgO3H31fWbgDog" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            950 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">
+                            Chicken Pasta</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 45G</span>
+                            <span>CARB: 110G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 3 -->
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group">
+                    <div class="relative h-48">
+                        <img alt="Beef Steak + Rice" class="w-full h-full object-cover"
+                            data-alt="Seared beef steak sliced over a bed of white rice with avocado and sesame seeds, professional food photography"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM7oDF9shODEIxns1RkObolqHsxmNk3vjlEJ3Axd5_v8czg6RuBncBBix5Zqhoi1qd-5l7BnbF6QqYTImcKyAhbg-YeuKF8M9pYieX7Dk6e81TKoOzmqBVjIQJbtMttIpQtP2OQ-NWHzAVTBBOpAqGLeiOVuZ94xXm4XwkZye2JEel6eMnxBfhJzsftyOuhHhekqIXKVaxY19XkQLTMsbARzCVdOyj4xcLeckhSpqlYKasYco9wE3PC-AVKMvbNBYD8jmQ_3uT55c" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            1100 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Beef
+                            Steak + Rice</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 55G</span>
+                            <span>CARB: 120G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 4 -->
+                <div
+                    class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group lg:translate-y-12">
+                    <div class="relative h-48">
+                        <img alt="Peanut Butter Banana Shake" class="w-full h-full object-cover"
+                            data-alt="Thick peanut butter banana smoothie in a tall glass with granola topping, rustic wooden background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXht1_NZBIF1um54wPMnoaQqo9y9A0EOzJVYehvIYftqJ1xfCb5GBfUpAC2_cGRDdniLN0YYWFN78qXq4OWHnfL7nJh-lKN6whPVUjmd6MmQj8XDArrsWAgfROjliLaL2VlUtWzP2lBwrQMx0ngzD1qPdhmpsElorMymoJW8Vmq3_R5WksBaqPARllGABdAz2qlUjj2Y4dZh7DzcJMdAjO4oaC82v7wforRvDlB63NHvanjNC-imXxgR6lp1I4VzH5zyReAC2jbE8" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            850 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">PB
+                            Banana Shake</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 30G</span>
+                            <span>FAT: 45G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 5 -->
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group">
+                    <div class="relative h-48">
+                        <img alt="Full Breakfast Plate" class="w-full h-full object-cover"
+                            data-alt="Full English breakfast with eggs, bacon, sausage, beans, and toast, bright morning light"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDno01Ya0oz3btISi9fZAIZh7cRSLTEF7L4Sse-5tp_pFvsDGSH9DzVVqCk5Rmx5aOAWNHHHNnlJ1UvCtoNYIoFKdTqXrvviT3Gl-9nEas3uzoeEqP6wb6LimVFIXnSDLfnfd89yhnuqSsOzNkfdNUpKkd5RsJVw5HyXY_ztq_z_v21IZEPHPAUuLcIkHB9PfAtA3IV7D9DjmlxDl1BxCGJwMuBKRUWvoed8GvIuktGkEczd6gwttGLswrKJaXH7LHsCol0MSRw0o4" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            1300 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Full
+                            Breakfast Plate</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 50G</span>
+                            <span>FAT: 70G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 6 -->
+                <div
+                    class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group lg:-translate-y-4">
+                    <div class="relative h-48">
+                        <img alt="Egg Rice Bowl" class="w-full h-full object-cover"
+                            data-alt="Steaming bowl of rice topped with four soft boiled eggs and soy sauce, simple aesthetic"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbazTBxgGGR_xkEFqf1G1Je2JVTGAPb72QHIy-1aCtANmmWQuyerCRQwFWnVZooQLzD1AGrFkmh5ugb_hGgoO37nfpuWgSWMpNipiBalrAt4IT6yEwWMVQTiHkkZahj5ATOXRYhkEs4gdJ1jx_t4HA6IzuMy24W9HqHRGCbc-c2GFDQa-14GLm5_bHpkGUXChNSWWdrgcIN-EEyHVbwQ9gebGe96-15KFIVJDytrff7pB6xtGTv6mkYMoHAZTw_4rlt02XIWQr_6M" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            800 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Egg
+                            Rice Bowl</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 35G</span>
+                            <span>CARB: 90G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 7 -->
+                <div
+                    class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group lg:translate-y-4">
+                    <div class="relative h-48">
+                        <img alt="Chicken Burger Meal" class="w-full h-full object-cover"
+                            data-alt="Double chicken burger with cheese and sweet potato fries on the side, commercial food style"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuChzk7ECFWj4GJogFDrAZMOML9LplVXcTH6hi4F0_SDYEcfJ6hBSCSzM-Oe17G9Cl26ejp-Oh0y3HprhOe9cDscTOzgMx1bEKJvdA08_bkhXGN6qEyQry70xe76QvA7pD0xhz6in3ec9TZqo9If3JzgUA-97dDOrr4RXkxaSYbDvdFuy7Cp4s13JEHepnssgPic7C5SoUuEhtEKKlMYLvJkOGA2s63LtjrmXbPgjYnusUJ29J4yfRGxA12-3CEmMa9rOXA4Wz2g_Dw" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            1150 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">
+                            Chicken Burger Meal</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 55G</span>
+                            <span>CARB: 100G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 8 -->
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group">
+                    <div class="relative h-48">
+                        <img alt="Cheese Omelette + Toast" class="w-full h-full object-cover"
+                            data-alt="Large cheese omelette with thick sourdough toast and butter, bright top-down shot"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWa3qjWq7BtUGdg9oGxtKj5BIT4lrEBik4nbphw9iWknetD0klLWOIRJcd07UFjfnUtYyhpfQrfc2TC2tCau28LkfZdeL5e4yGnX_V6D7i1l17MYQHF3LeoG5LSg3-cVua_orMmZyt3sEtqKcnYqncpD45PVu_0XEijWP9Rg1UvUhRPjdWAOKxCjnF4vf3C1FK_b6lYrdzEU7we9SvRTuNlIwj5SXedNR25rIw-8rzkETxeYCaQVeJuLXXp2SEhdoYTSQ0RdJPdis" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            750 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Cheese
+                            Omelette</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 40G</span>
+                            <span>FAT: 35G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 9 -->
+                <div
+                    class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group lg:translate-y-8">
+                    <div class="relative h-48">
+                        <img alt="Creamy Oats Shake" class="w-full h-full object-cover"
+                            data-alt="Creamy bowl of oatmeal with large amounts of almond butter and honey, close up macro shot"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTz8liHukoMq1ipVodjCvdWH2GjZQdTZARXKqFNMuzc70-PG_YJoxi_RvpNKVPlgDTJgMyoLJFykToRnfSKXoJIujh08HYTl4E6AMIn1JGIZ0I9Fq88ghf0RRY1AOA7ZNliutmAhYQH8VFtrc62-yHOe6yuerekGIWxqsPZj8barh1rrAGae3j4DygdK6AASyHCro6mOcYiObLZ3pxXXwSdNTrikrZiahp68oY87MC3jOz0R8LhWfFswYqR3ERyet-UQxB40mUrRY" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            900 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Creamy
+                            Oats Bowl</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 25G</span>
+                            <span>CARB: 130G</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Meal Card 10 -->
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5 card-tilt group">
+                    <div class="relative h-48">
+                        <img alt="High-Calorie Smoothie" class="w-full h-full object-cover"
+                            data-alt="Vibrant high-calorie fruit smoothie with mango, dates, and nuts, tropical setting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB49FmvdiRCt2pyKe0cZGQXEAUs4kvDNGMUNdozIw2IKVHbxujXLmGQM-C-bDmgSwSh01vTzmYRXf7lJRicBswddL_jmAHbziS6S2hjqp4-pDFCkSfEj7ppHOeOcOcCnfNLOdgol6BIloK0qlA_bMjkzdFWLo7P6b4epBNYZXCNqww5LW3HOIKNbgrohcYrpYnBplpuLuSloY3wpl0_PNDmCx2g3G9QTsIY87KVokLe4eF4zRkkIvTsHma5iPEiZaCiBA7hjGsFBMQ" />
+                        <div
+                            class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary-container uppercase">
+                            820 KCAL</div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-headline font-bold text-lg uppercase tracking-tighter leading-tight mb-2">Mass
+                            Smoothie</h4>
+                        <div class="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                            <span>PRO: 20G</span>
+                            <span>CARB: 150G</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8 pointer-events-none">
+        <div
+            class="bg-zinc-900/90 backdrop-blur-xl flex justify-around items-center w-[92%] max-w-lg rounded-2xl border border-white/5 shadow-[0_20px_50px_rgba(255,49,49,0.15)] p-2 pointer-events-auto">
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-5 py-2 hover:text-red-400 transition-all font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest"
+                href="#">
+                <span class="material-symbols-outlined mb-1">fitness_center</span>
+                Training
+            </a>
+            <a class="flex flex-col items-center justify-center bg-red-600 text-white rounded-xl px-5 py-2 shadow-[0_0_20px_rgba(255,49,49,0.4)] transform -translate-y-1 font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest scale-110"
+                href="#">
+                <span class="material-symbols-outlined mb-1"
+                    style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                Fuel
+            </a>
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-5 py-2 hover:text-red-400 transition-all font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest"
+                href="#">
+                <span class="material-symbols-outlined mb-1">monitoring</span>
+                Growth
+            </a>
+            <a class="flex flex-col items-center justify-center text-zinc-500 px-5 py-2 hover:text-red-400 transition-all font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest"
+                href="#">
+                <span class="material-symbols-outlined mb-1">shield</span>
+                Vault
+            </a>
+        </div>
+    </nav>
+    <!-- Floating Action Decor -->
+    <div class="fixed top-1/2 -right-20 -rotate-90 pointer-events-none opacity-10">
+        <span class="font-headline text-[150px] font-black italic tracking-tighter text-white">MAXIMIZE</span>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentIndex = 0;
+            const totalSlides = 4;
+            const intervalTime = 6000;
+            let slideTimer;
+
+            const slides = document.querySelectorAll('.hero-image-container');
+            const contents = document.querySelectorAll('.slide-content');
+            const showcase = document.getElementById('hero-showcase');
+            const glow1 = document.getElementById('dynamic-glow-1');
+            const glow2 = document.getElementById('dynamic-glow-2');
+            const dynamicValue = document.getElementById('dynamic-value');
+            const kineticGradient = document.getElementById('dynamic-gradient');
+
+            const themes = [
+                { glow: 'rgba(255, 49, 49, 0.15)', badge: 'BULK MODE ACTIVE', val: '+800', grad: 'radial-gradient(circle at 50% 50%, rgba(255, 49, 49, 0.2) 0%, transparent 70%)' },
+                { glow: 'rgba(245, 158, 11, 0.15)', badge: 'CARB FUEL ACTIVE', val: '+1200', grad: 'radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 70%)' },
+                { glow: 'rgba(220, 38, 38, 0.15)', badge: 'PROTEIN SPIKE READY', val: '+950', grad: 'radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.2) 0%, transparent 70%)' },
+                { glow: 'rgba(236, 72, 153, 0.15)', badge: 'RECOVERY FLOW ACTIVE', val: '+600', grad: 'radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.2) 0%, transparent 70%)' }
+            ];
+
+            function changeSlide(index) {
+                // Update Image
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove('hero-image-inactive');
+                        slide.classList.add('hero-image-active');
+                    } else {
+                        slide.classList.add('hero-image-inactive');
+                        slide.classList.remove('hero-image-active');
+                    }
+                });
+
+                // Update Content
+                contents.forEach((content, i) => {
+                    if (i === index) {
+                        content.classList.remove('text-fade-inactive');
+                        content.classList.add('text-fade-active');
+                    } else {
+                        content.classList.add('text-fade-inactive');
+                        content.classList.remove('text-fade-active');
+                    }
+                });
+
+                // Dynamic Styling
+                const theme = themes[index];
+                glow1.style.backgroundColor = theme.glow;
+                glow2.style.backgroundColor = theme.glow;
+                dynamicValue.innerText = theme.val;
+                kineticGradient.style.background = theme.grad;
+                document.getElementById('badge-text').innerText = theme.badge;
+
+                currentIndex = index;
+            }
+
+            function startTimer() {
+                slideTimer = setInterval(() => {
+                    let nextIndex = (currentIndex + 1) % totalSlides;
+                    changeSlide(nextIndex);
+                }, intervalTime);
+            }
+
+            function stopTimer() {
+                clearInterval(slideTimer);
+            }
+
+            showcase.addEventListener('mouseenter', stopTimer);
+            showcase.addEventListener('mouseleave', startTimer);
+
+            startTimer();
+        });
+    </script>
+    <!-- WhatsApp Support -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20my%20nutrition%20plan" target="_blank" 
+           class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- AI Chatbot Support -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window" class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <div class="bg-violet-600 p-6 flex justify-between items-center text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden">
+                        <img src="chatbot.png" class="w-full h-full object-cover" alt="AI">
+                    </div>
+                    <span class="font-bold">KINETIC AI</span>
+                </div>
+                <button onclick="toggleChat()"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-6 h-60 overflow-y-auto space-y-4 text-zinc-300 text-sm">
+                Hi! How can I help with your nutrition today?
+            </div>
+            <div class="p-4"><input id="chat-input" class="w-full bg-white/5 border border-white/10 rounded-xl p-2 text-white" placeholder="Type..." onkeydown="if(event.key==='Enter') sendMessage()"></div>
+        </div>
+        <button onclick="toggleChat()" class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+        function toggleChat() { document.getElementById('ai-chat-window').classList.toggle('active'); }
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            if (input.value.trim()) {
+                appendMessage('user', input.value.trim());
+                setTimeout(() => appendMessage('ai', "I'm processing that. For immediate help, use WhatsApp!"), 800);
+                input.value = '';
+            }
+        }
+        function appendMessage(sender, msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = sender === 'user' ? 'bg-violet-600 p-3 rounded-xl ml-auto max-w-[80%]' : 'bg-white/5 p-3 rounded-xl max-w-[80%]';
+            div.innerText = msg;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>

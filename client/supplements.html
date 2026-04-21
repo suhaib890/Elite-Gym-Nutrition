@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIC | Premium Supplements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF3131',
+                        'background-dark': '#09090b',
+                        'surface-dark': '#121214',
+                    },
+                    fontFamily: {
+                        headline: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .grain {
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            filter: contrast(150%) brightness(100%);
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .flavor-btn-active {
+            box-shadow: 0 0 20px var(--accent-color-glow);
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: white;
+        }
+
+        :root {
+            --accent-color: #FF3131;
+            --accent-color-glow: rgba(255, 49, 49, 0.4);
+        }
+
+        .dynamic-text-shadow {
+            text-shadow: 0 0 30px var(--accent-color-glow);
+        }
+
+        #three-container canvas {
+            outline: none;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Support Systems Styles */
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .ai-chat-btn {
+            background: #7C3AED;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .chat-window {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 101;
+        }
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body class="font-body">
+    <!-- Background 3D Canvas -->
+    <div id="bg-canvas-container" class="fixed inset-0 z-[-5] pointer-events-none"></div>
+    <div class="fixed inset-0 grain z-[100]"></div>
+
+    <script>
+        // --- Shared Three.js Utilities ---
+        function createBottleMesh(accentColor) {
+            const group = new THREE.Group();
+            
+            // Body
+            const bodyGeo = new THREE.CylinderGeometry(1, 1, 2.2, 32);
+            const bodyMat = new THREE.MeshPhysicalMaterial({
+                color: 0x09090b,
+                roughness: 0.2,
+                metalness: 0.8,
+            });
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            group.add(body);
+
+            // Lid
+            const lidGeo = new THREE.CylinderGeometry(1.05, 1, 0.4, 32);
+            const lidMat = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.5 });
+            const lid = new THREE.Mesh(lidGeo, lidMat);
+            lid.position.y = 1.3;
+            group.add(lid);
+
+            // Label
+            const labelGeo = new THREE.CylinderGeometry(1.01, 1.01, 1.2, 32, 1, true);
+            const labelMat = new THREE.MeshPhysicalMaterial({
+                color: accentColor,
+                emissive: accentColor,
+                emissiveIntensity: 0.2,
+                transparent: true,
+                opacity: 0.8
+            });
+            const label = new THREE.Mesh(labelGeo, labelMat);
+            group.add(label);
+            group.label = label;
+
+            return group;
+        }
+
+        // --- Background 3D Scene ---
+        let bgScene, bgCamera, bgRenderer, bgBottles = [];
+        
+        function initBackgroundThree() {
+            bgScene = new THREE.Scene();
+            bgCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            bgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+            bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('bg-canvas-container').appendChild(bgRenderer.domElement);
+
+            // Create multiple bottles
+            const colors = [0xFF3131, 0x22d3ee, 0xfbbf24];
+            for (let i = 0; i < 8; i++) {
+                const color = colors[i % colors.length];
+                const bottle = createBottleMesh(color);
+                
+                // Random initial positions
+                bottle.userData = {
+                    xOffset: (Math.random() - 0.5) * 15,
+                    yBase: 10 - (i * 4),
+                    zPos: -5 - (Math.random() * 10),
+                    rotSpeed: (Math.random() - 0.5) * 0.02,
+                    scrollSpeed: 0.5 + (Math.random() * 1.5),
+                    curveFreq: 0.2 + (Math.random() * 0.5),
+                    curveAmp: 1 + (Math.random() * 2)
+                };
+                
+                bottle.position.set(bottle.userData.xOffset, bottle.userData.yBase, bottle.userData.zPos);
+                bottle.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                bottle.scale.set(0.5, 0.5, 0.5);
+                
+                bgScene.add(bottle);
+                bgBottles.push(bottle);
+            }
+
+            // Lighting
+            const amb = new THREE.AmbientLight(0xffffff, 0.2);
+            bgScene.add(amb);
+            const dir = new THREE.DirectionalLight(0xffffff, 1);
+            dir.position.set(5, 10, 5);
+            bgScene.add(dir);
+
+            bgCamera.position.z = 10;
+            animateBackground();
+        }
+
+        function animateBackground() {
+            requestAnimationFrame(animateBackground);
+            
+            const scrollY = window.scrollY;
+            const scrollProgress = scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+
+            bgBottles.forEach((bottle, i) => {
+                const data = bottle.userData;
+                
+                // Downward movement with parallax
+                const yPos = data.yBase - (scrollY * 0.02 * data.scrollSpeed);
+                
+                // Curved path (sine wave)
+                const xPos = data.xOffset + Math.sin(scrollY * 0.002 * data.curveFreq) * data.curveAmp;
+                
+                // Smooth 360 Rotation
+                bottle.rotation.y += 0.01 + data.rotSpeed;
+                bottle.rotation.x += 0.005;
+                
+                // Scaling for depth effect
+                const scaleVal = 0.5 + Math.sin(scrollProgress * Math.PI) * 0.2;
+                
+                bottle.position.x = xPos;
+                bottle.position.y = yPos;
+                bottle.scale.set(scaleVal, scaleVal, scaleVal);
+
+                // Recycle bottles if they go too far down
+                if (bottle.position.y < -20) {
+                    bottle.position.y = 20;
+                    data.yBase += 40;
+                }
+            });
+
+            bgRenderer.render(bgScene, bgCamera);
+        }
+
+        // --- Main Hero Scene ---
+        let scene, camera, renderer, tub, particles;
+        const container = document.getElementById('three-container');
+
+        const themes = {
+            build: { color: '#FF3131', glow: 'rgba(255, 49, 49, 0.4)', label: 'KINETIC BERRY', desc: 'Precision-engineered formula designed for the elite athlete. Unleash hyper-responsive recovery and explosive force output in every scoop.', stat1: '99.8%', stat2: '30/CT' },
+            loss: { color: '#22d3ee', glow: 'rgba(34, 211, 238, 0.4)', label: 'GLACIER BURN', desc: 'Thermogenic matrix optimized for metabolic acceleration. Shed fat while maintaining lean tissue density with our advanced cortisol-control blend.', stat1: 'FAT-X', stat2: '45/CT' },
+            gain: { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.4)', label: 'ORCHARD ANABOLIC', desc: 'Hyper-caloric nutrient stack for extreme mass accretion. Complex carbohydrates paired with hydrolyzed proteins for maximum glycogen loading.', stat1: 'MASS+', stat2: '20/CT' }
+        };
+
+        function initThree() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            tub = createBottleMesh(themes.build.color);
+            scene.add(tub);
+
+            const amb = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(amb);
+            const point = new THREE.PointLight(0xffffff, 2);
+            point.position.set(5, 5, 5);
+            scene.add(point);
+
+            const rim = new THREE.PointLight(themes.build.color, 10);
+            rim.position.set(-5, 2, -5);
+            scene.add(rim);
+            tub.rimLight = rim;
+
+            const partGeo = new THREE.BufferGeometry();
+            const posArray = new Float32Array(500 * 3);
+            for(let i=0; i<1500; i++) posArray[i] = (Math.random() - 0.5) * 10;
+            partGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particles = new THREE.Points(partGeo, new THREE.PointsMaterial({ size: 0.02, color: 0xffffff, transparent: true, opacity: 0.5 }));
+            scene.add(particles);
+
+            camera.position.z = 4;
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            tub.rotation.y += 0.005;
+            particles.rotation.y += 0.001;
+            renderer.render(scene, camera);
+        }
+
+        function switchFlavor(flavor) {
+            const theme = themes[flavor];
+            document.documentElement.style.setProperty('--accent-color', theme.color);
+            document.documentElement.style.setProperty('--accent-color-glow', theme.glow);
+            gsap.to('#bg-glow-1', { backgroundColor: theme.color, opacity: 0.1, duration: 1 });
+            gsap.to('#hero-title span', { color: theme.color, duration: 0.5 });
+            gsap.to('.hero-text-container button', { backgroundColor: theme.color, duration: 0.5 });
+            
+            gsap.to(['#hero-title', '#hero-desc', '#flavor-tag span:last-child', '#stat-1 div:last-child', '#stat-2 div:last-child'], {
+                opacity: 0, y: -10, duration: 0.3,
+                onComplete: () => {
+                    document.querySelector('#flavor-tag span:last-child').innerText = `Flavor: ${theme.label}`;
+                    document.querySelector('#hero-desc').innerText = theme.desc;
+                    document.querySelector('#stat-1 div:last-child').innerText = theme.stat1;
+                    document.querySelector('#stat-2 div:last-child').innerText = theme.stat2;
+                    gsap.to(['#hero-title', '#hero-desc', '#flavor-tag span:last-child', '#stat-1 div:last-child', '#stat-2 div:last-child'], { opacity: 1, y: 0, duration: 0.5 });
+                }
+            });
+
+            const col = new THREE.Color(theme.color);
+            gsap.to(tub.label.material.color, { r: col.r, g: col.g, b: col.b, duration: 1 });
+            gsap.to(tub.label.material.emissive, { r: col.r, g: col.g, b: col.b, duration: 1 });
+            gsap.to(tub.rimLight.color, { r: col.r, g: col.g, b: col.b, duration: 1 });
+
+            document.querySelectorAll('.flavor-btn').forEach(btn => {
+                btn.classList.remove('flavor-btn-active');
+                btn.style.borderColor = 'rgba(255,255,255,0.1)';
+            });
+            const activeBtn = document.querySelector(`.flavor-btn[data-flavor="${flavor}"]`);
+            activeBtn.classList.add('flavor-btn-active');
+            activeBtn.style.borderColor = theme.color;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThree();
+            initBackgroundThree();
+            switchFlavor('build');
+
+            gsap.from('#hero-title', { opacity: 0, x: -100, duration: 1.5, ease: "power4.out" });
+            gsap.from('#hero-desc', { opacity: 0, y: 20, duration: 1, delay: 0.5 });
+            gsap.from('#three-container', { opacity: 0, scale: 0.8, duration: 2, ease: "expo.out" });
+
+            gsap.registerPlugin(ScrollTrigger);
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+                    opacity: 1, y: 0, duration: 1, ease: "power2.out"
+                });
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 0.5;
+                const y = (e.clientY / window.innerHeight - 0.5) * 0.5;
+                if(tub) gsap.to(tub.rotation, { x: y, y: tub.rotation.y + x, duration: 0.5 });
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            
+            bgCamera.aspect = window.innerWidth / window.innerHeight;
+            bgCamera.updateProjectionMatrix();
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+    <!-- WhatsApp Support -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20my%20supplements" target="_blank" 
+           class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- AI Chatbot Support -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window" class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <div class="bg-violet-600 p-6 flex justify-between items-center text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden">
+                        <img src="chatbot.png" class="w-full h-full object-cover" alt="AI">
+                    </div>
+                    <span class="font-bold">KINETIC AI</span>
+                </div>
+                <button onclick="toggleChat()"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-6 h-60 overflow-y-auto space-y-4 text-zinc-300 text-sm">
+                Hi! Need help choosing the right supplements?
+            </div>
+            <div class="p-4"><input id="chat-input" class="w-full bg-white/5 border border-white/10 rounded-xl p-2 text-white" placeholder="Type..." onkeydown="if(event.key==='Enter') sendMessage()"></div>
+        </div>
+        <button onclick="toggleChat()" class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+        window.toggleChat = function() { document.getElementById('ai-chat-window').classList.toggle('active'); }
+        window.sendMessage = function() {
+            const input = document.getElementById('chat-input');
+            if (input.value.trim()) {
+                appendMessage('user', input.value.trim());
+                setTimeout(() => appendMessage('ai', "I'm checking our inventory. For custom stacks, chat with us on WhatsApp!"), 800);
+                input.value = '';
+            }
+        }
+        function appendMessage(sender, msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = sender === 'user' ? 'bg-violet-600 p-3 rounded-xl ml-auto max-w-[80%]' : 'bg-white/5 p-3 rounded-xl max-w-[80%]';
+            div.innerText = msg;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+    </script>
+</body>
+</html>

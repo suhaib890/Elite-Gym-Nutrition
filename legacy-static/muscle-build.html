@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Muscle Build | Rocket Loom</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#3b82f6", "background-dark": "#0A0A0A" },
+                    fontFamily: { display: ["Bebas Neue", "cursive"], sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background: #0A0A0A; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .macro-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
+        .macro-progress { height: 100%; background: #3b82f6; width: 0; transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .reveal-item { opacity: 0; transform: translateY(50px); }
+
+        /* Support Systems Styles */
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .ai-chat-btn {
+            background: #7C3AED;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .chat-window {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 101;
+        }
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body class="bg-background-dark">
+    <nav class="fixed top-0 w-full z-50 p-6 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex-shrink-0">
+                <a href="Gym.html" class="flex items-center gap-2 text-white/50 hover:text-white transition-colors font-bold text-xs tracking-widest uppercase">
+                    <span class="material-icons-round text-sm">arrow_back</span> BACK
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center justify-center flex-1">
+                <div class="glass px-6 py-2 rounded-full flex items-center gap-8 border border-white/10 shadow-2xl">
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="Gym.html">Home</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="bulk1.html">Protocol</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/90" href="muscle-build.html">Build</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="Bulkmeal.html">Meals</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="supplements.html">Supps</a>
+                </div>
+            </nav>
+
+            <div class="flex-shrink-0 w-32 hidden md:flex justify-end"></div>
+        </div>
+    </nav>
+
+    <!-- Orbital Section -->
+    <section class="h-[300vh] relative" id="orbital-section">
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center">
+            <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10 pointer-events-none">
+                <div class="space-y-8" id="meal-info">
+                    <div id="m-tag" class="inline-block px-4 py-1 rounded-full border border-primary text-primary text-sm font-bold uppercase tracking-widest">Muscle Build</div>
+                    <h2 id="m-title" class="text-7xl md:text-8xl font-display leading-tight">Chicken<br />Rice Bowl</h2>
+                    <p id="m-desc" class="text-slate-400 text-lg max-w-md">The foundation of hypertrophy. Clean carbs meeting elite protein for maximum growth.</p>
+                    
+                    <div class="space-y-6 pt-4 pointer-events-auto">
+                        <div class="grid grid-cols-3 gap-8">
+                            <div><div class="text-3xl font-display text-primary" id="m-cal">2800</div><div class="text-[10px] uppercase text-slate-500">Calories</div></div>
+                            <div><div class="text-3xl font-display text-white" id="m-pro">45G</div><div class="text-[10px] uppercase text-slate-500">Protein</div></div>
+                            <div><div class="text-3xl font-display text-white" id="m-carb">60G</div><div class="text-[10px] uppercase text-slate-500">Carbs</div></div>
+                        </div>
+                        <div class="macro-bar"><div class="macro-progress" id="m-bar" style="width: 80%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orbital-canvas-container" class="absolute inset-0 z-0"></div>
+        </div>
+    </section>
+
+    <script>
+        const mealsData = [
+            { title: "Chicken<br />Rice Bowl", desc: "The foundation of hypertrophy. Clean carbs meeting elite protein for maximum growth.", cal: "2800", pro: "45G", carb: "60G", img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b", progress: "80%" },
+            { title: "Salmon &<br />Sweet Potato", desc: "Rich in Omega-3 and slow-release energy. The perfect recovery meal for heavy lifting.", cal: "3200", pro: "38G", carb: "55G", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288", progress: "70%" },
+            { title: "Elite Protein<br />Shake", desc: "Fast-absorbing whey isolate paired with micronized creatine for instant recovery.", cal: "450", pro: "50G", carb: "10G", img: "https://images.unsplash.com/photo-1553531384-cc64ac80f931", progress: "95%" },
+            { title: "Peanut Butter<br />Oats", desc: "High-density energy source. Perfect pre-workout fuel to push your limits.", cal: "650", pro: "25G", carb: "85G", img: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf", progress: "60%" },
+            { title: "Egg Omelette<br />+ Toast", desc: "Bioavailable protein and artisanal whole grains. The champion's breakfast.", cal: "550", pro: "32G", carb: "40G", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8", progress: "75%" }
+        ];
+
+        let scene, camera, renderer, orbitGroup, meals = [];
+        let currentIndex = 0;
+
+        function initOrbit() {
+            const container = document.getElementById('orbital-canvas-container');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 15;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            orbitGroup = new THREE.Group();
+            scene.add(orbitGroup);
+            scene.add(new THREE.AmbientLight(0xffffff, 1), new THREE.PointLight(0x3b82f6, 10, 30));
+
+            const loader = new THREE.TextureLoader();
+            loader.setCrossOrigin('anonymous');
+
+            const radius = 8;
+            mealsData.forEach((data, i) => {
+                const group = new THREE.Group();
+                const bowl = new THREE.Mesh(
+                    new THREE.CylinderGeometry(2, 1.8, 0.6, 32),
+                    new THREE.MeshStandardMaterial({ map: loader.load(data.img + "?auto=format&fit=crop&q=80&w=400"), roughness: 0.3 })
+                );
+                bowl.rotation.x = Math.PI/10;
+                group.add(bowl);
+
+                const ring = new THREE.Mesh(
+                    new THREE.TorusGeometry(2.2, 0.05, 16, 100),
+                    new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0 })
+                );
+                ring.rotation.x = Math.PI/2;
+                group.add(ring);
+
+                const angle = (i / mealsData.length) * Math.PI * 2;
+                group.position.set(Math.sin(angle) * radius, 0, Math.cos(angle) * radius - radius/2);
+                group.rotation.y = angle;
+                group.userData = { ring };
+
+                orbitGroup.add(group);
+                meals.push(group);
+            });
+
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.to(orbitGroup.rotation, {
+                y: -Math.PI * 1.6, // Rotate to show all 5
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#orbital-section",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1,
+                    onUpdate: (self) => updateMealInfo(self.progress)
+                }
+            });
+
+            animate();
+        }
+
+        function updateMealInfo(prog) {
+            const idx = Math.min(Math.floor(prog * mealsData.length), mealsData.length - 1);
+            if (idx === currentIndex) return;
+            currentIndex = idx;
+
+            const data = mealsData[idx];
+            gsap.to('#meal-info', { opacity: 0, x: -20, duration: 0.3, onComplete: () => {
+                document.getElementById('m-title').innerHTML = data.title;
+                document.getElementById('m-desc').innerText = data.desc;
+                document.getElementById('m-cal').innerText = data.cal;
+                document.getElementById('m-pro').innerText = data.pro;
+                document.getElementById('m-carb').innerText = data.carb;
+                document.getElementById('m-bar').style.width = data.progress;
+                gsap.to('#meal-info', { opacity: 1, x: 0, duration: 0.5 });
+            }});
+
+            meals.forEach((m, i) => {
+                const dist = Math.abs(i - prog * (mealsData.length - 1));
+                gsap.to(m.scale, { x: i === idx ? 1.5 : 0.8, y: i === idx ? 1.5 : 0.8, z: i === idx ? 1.5 : 0.8, duration: 0.5 });
+                gsap.to(m.userData.ring.material, { opacity: i === idx ? 0.8 : 0, duration: 0.5 });
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            orbitGroup.rotation.y += 0.002;
+            meals.forEach((m, i) => {
+                m.position.y = Math.sin(Date.now() * 0.001 + i) * 0.2;
+                m.lookAt(camera.position);
+            });
+            renderer.render(scene, camera);
+        }
+
+        document.addEventListener('DOMContentLoaded', initOrbit);
+    </script>
+    <!-- WhatsApp Support -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <div class="absolute -top-12 right-0 bg-zinc-900 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">
+            Chat with us on WhatsApp
+        </div>
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20my%20nutrition%20plan" target="_blank" 
+           class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <div class="absolute -top-1 -right-1 w-5 h-5 bg-zinc-950 rounded-full flex items-center justify-center text-[8px] font-black border border-white/20">
+                1
+            </div>
+        </a>
+    </div>
+
+    <!-- AI Chatbot Support -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window" class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <!-- Chat Header -->
+            <div class="bg-violet-600 p-6 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden">
+                        <img src="chatbot.png" class="w-full h-full object-cover" alt="AI">
+                    </div>
+                    <div>
+                        <div class="text-white font-headline font-bold text-xs uppercase tracking-widest">KINETIC AI</div>
+                        <div class="text-violet-200 text-[10px] font-medium flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/50 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Chat Body -->
+            <div id="chat-messages" class="flex-1 p-6 h-80 overflow-y-auto space-y-4 scroll-smooth">
+                <div class="bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm">
+                    Hi, I’m your AI nutrition coach. How can I help you today?
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="askAI('Optimize my diet')" class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Optimize Diet</button>
+                    <button onclick="askAI('Suggest meals')" class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Suggest Meals</button>
+                </div>
+            </div>
+            <!-- Chat Input -->
+            <div class="p-6 pt-0">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-2 flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Type a message..." class="bg-transparent border-none focus:ring-0 text-white text-sm flex-1 px-4">
+                    <button onclick="sendMessage()" class="w-10 h-10 rounded-xl bg-violet-600 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const windowEl = document.getElementById('ai-chat-window');
+            windowEl.classList.toggle('active');
+        }
+
+        function askAI(msg) {
+            appendMessage('user', msg);
+            setTimeout(() => {
+                const response = getAIResponse(msg);
+                appendMessage('ai', response);
+            }, 800);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (msg) {
+                appendMessage('user', msg);
+                input.value = '';
+                setTimeout(() => {
+                    const response = getAIResponse(msg);
+                    appendMessage('ai', response);
+                }, 800);
+            }
+        }
+
+        function appendMessage(sender, msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'bg-violet-600 p-4 rounded-2xl rounded-tr-none ml-auto border border-violet-500 max-w-[85%] text-white text-sm';
+            } else {
+                div.className = 'bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm';
+            }
+            div.innerText = msg;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function getAIResponse(msg) {
+            const lowMsg = msg.toLowerCase();
+            if (lowMsg.includes('optimize') || lowMsg.includes('diet')) {
+                return "To optimize your diet, we need to analyze your current body fat %. Would you like me to calculate your macros based on a 'Lean Bulk' or 'Aggressive Cut' goal?";
+            }
+            if (lowMsg.includes('meal')) {
+                return "I recommend the Anabolic Beef Bowl for your current phase. It has 65g Protein and 110g Carbs. Need a vegetarian option?";
+            }
+            if (lowMsg.includes('human') || lowMsg.includes('help') || lowMsg.length > 50) {
+                return "This sounds like a complex query. For personalized human coaching, I recommend chatting with our team directly on WhatsApp. Click the green button on the right!";
+            }
+            return "Interesting! Let's focus on your protein intake first. Are you hitting at least 2g per kg of bodyweight?";
+        }
+    </script>
+</body>
+</html>

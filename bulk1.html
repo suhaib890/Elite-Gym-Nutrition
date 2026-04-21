@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>KINETIC VOID | Bio-Fueling Protocol</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#ffb4ab",
+                        "on-tertiary-fixed": "#022100",
+                        "secondary-container": "#00d9ff",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#00d9ff",
+                        "secondary-fixed": "#aeecff",
+                        "surface-container-highest": "#353535",
+                        "tertiary-fixed": "#79ff5b",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#93000c",
+                        "inverse-primary": "#c00014",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#ae8883",
+                        "surface-dim": "#131313",
+                        "on-surface-variant": "#e7bcb8",
+                        "error-container": "#93000a",
+                        "tertiary": "#2ae500",
+                        "on-secondary": "#003641",
+                        "tertiary-container": "#1da800",
+                        "outline-variant": "#5e3f3c",
+                        "on-secondary-container": "#005b6c",
+                        "surface-container-low": "#1b1b1b",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed": "#001f26",
+                        "primary": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed": "#ffdad6",
+                        "on-surface": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#004e5d",
+                        "on-tertiary-container": "#043200",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "background": "#131313",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#303030",
+                        "surface-container": "#1f1f1f",
+                        "on-primary-container": "#5c0005",
+                        "on-primary": "#690006",
+                        "surface-variant": "#353535",
+                        "secondary": "#aeecff",
+                        "primary-container": "#ff544b",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "on-tertiary": "#053900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .ease-out-expo {
+            transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .bg-smoke {
+            background-image: radial-gradient(circle at 50% 50%, rgba(255, 49, 49, 0.03) 0%, transparent 70%);
+        }
+
+        /* New Premium Animations */
+        /* Support Systems Styles */
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .ai-chat-btn {
+            background: #7C3AED;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .chat-window {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 101;
+        }
+
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .timeline-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .timeline-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .liquid-fill {
+            transition: height 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .floating-food {
+            will-change: transform, opacity;
+        }
+
+        .glow-node {
+            box-shadow: 0 0 15px #FF3131;
+        }
+
+        .glass-modal {
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <style>
+        *,
+        ::before,
+        ::after {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        ::backdrop {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb
+        }
+
+        ::after,
+        ::before {
+            --tw-content: ''
+        }
+
+        :host,
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            margin: 0;
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        button,
+        input:where([type=button]),
+        input:where([type=reset]),
+        input:where([type=submit]) {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        progress {
+            vertical-align: baseline
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        blockquote,
+        dd,
+        dl,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        p,
+        pre {
+            margin: 0
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0
+        }
+
+        legend {
+            padding: 0
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        dialog {
+            padding: 0
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden]:where(:not([hidden=until-found])) {
+            display: none
+        }
+
+        [type='text'],
+        input:where(:not([type])),
+        [type='email'],
+        [type='url'],
+        [type='password'],
+        [type='number'],
+        [type='date'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='search'],
+        [type='tel'],
+        [type='time'],
+        [type='week'],
+        [multiple],
+        textarea,
+        select {
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: #fff;
+            border-color: #6b7280;
+            border-width: 1px;
+            border-radius: 0px;
+            padding-top: 0.5rem;
+            padding-right: 0.75rem;
+            padding-bottom: 0.5rem;
+            padding-left: 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            --tw-shadow: 0 0 #0000;
+        }
+
+        [type='text']:focus,
+        input:where(:not([type])):focus,
+        [type='email']:focus,
+        [type='url']:focus,
+        [type='password']:focus,
+        [type='number']:focus,
+        [type='date']:focus,
+        [type='datetime-local']:focus,
+        [type='month']:focus,
+        [type='search']:focus,
+        [type='tel']:focus,
+        [type='time']:focus,
+        [type='week']:focus,
+        [multiple]:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-inset: var(--tw-empty,
+                    /*!*/
+                    /*!*/
+                );
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: #2563eb;
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            border-color: #2563eb
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+            opacity: 1
+        }
+
+        ::-webkit-datetime-edit-fields-wrapper {
+            padding: 0
+        }
+
+        ::-webkit-date-and-time-value {
+            min-height: 1.5em;
+            text-align: inherit
+        }
+
+        ::-webkit-datetime-edit {
+            display: inline-flex
+        }
+
+        ::-webkit-datetime-edit,
+        ::-webkit-datetime-edit-year-field,
+        ::-webkit-datetime-edit-month-field,
+        ::-webkit-datetime-edit-day-field,
+        ::-webkit-datetime-edit-hour-field,
+        ::-webkit-datetime-edit-minute-field,
+        ::-webkit-datetime-edit-second-field,
+        ::-webkit-datetime-edit-millisecond-field,
+        ::-webkit-datetime-edit-meridiem-field {
+            padding-top: 0;
+            padding-bottom: 0
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            print-color-adjust: exact
+        }
+
+        [multiple],
+        [size]:where(select:not([size="1"])) {
+            background-image: initial;
+            background-position: initial;
+            background-repeat: unset;
+            background-size: initial;
+            padding-right: 0.75rem;
+            print-color-adjust: unset
+        }
+
+        [type='checkbox'],
+        [type='radio'] {
+            -webkit-appearance: none;
+            appearance: none;
+            padding: 0;
+            print-color-adjust: exact;
+            display: inline-block;
+            vertical-align: middle;
+            background-origin: border-box;
+            -webkit-user-select: none;
+            user-select: none;
+            flex-shrink: 0;
+            height: 1rem;
+            width: 1rem;
+            color: #2563eb;
+            background-color: #fff;
+            border-color: #6b7280;
+            border-width: 1px;
+            --tw-shadow: 0 0 #0000
+        }
+
+        [type='checkbox'] {
+            border-radius: 0px
+        }
+
+        [type='radio'] {
+            border-radius: 100%
+        }
+
+        [type='checkbox']:focus,
+        [type='radio']:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-inset: var(--tw-empty,
+                    /*!*/
+                    /*!*/
+                );
+            --tw-ring-offset-width: 2px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: #2563eb;
+            --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+            --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+            box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)
+        }
+
+        [type='checkbox']:checked,
+        [type='radio']:checked {
+            border-color: transparent;
+            background-color: currentColor;
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat
+        }
+
+        [type='checkbox']:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+
+        @media (forced-colors: active) {
+            [type='checkbox']:checked {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='radio']:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+        }
+
+        @media (forced-colors: active) {
+            [type='radio']:checked {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='checkbox']:checked:hover,
+        [type='checkbox']:checked:focus,
+        [type='radio']:checked:hover,
+        [type='radio']:checked:focus {
+            border-color: transparent;
+            background-color: currentColor
+        }
+
+        [type='checkbox']:indeterminate {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+            border-color: transparent;
+            background-color: currentColor;
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @media (forced-colors: active) {
+            [type='checkbox']:indeterminate {
+                -webkit-appearance: auto;
+                appearance: auto
+            }
+        }
+
+        [type='checkbox']:indeterminate:hover,
+        [type='checkbox']:indeterminate:focus {
+            border-color: transparent;
+            background-color: currentColor
+        }
+
+        [type='file'] {
+            background: unset;
+            border-color: inherit;
+            border-width: 0;
+            border-radius: 0;
+            padding: 0;
+            font-size: unset;
+            line-height: inherit
+        }
+
+        [type='file']:focus {
+            outline: 1px solid ButtonText;
+            outline: 1px auto -webkit-focus-ring-color
+        }
+
+        .pointer-events-none {
+            pointer-events: none
+        }
+
+        .fixed {
+            position: fixed
+        }
+
+        .absolute {
+            position: absolute
+        }
+
+        .relative {
+            position: relative
+        }
+
+        .sticky {
+            position: sticky
+        }
+
+        .inset-0 {
+            inset: 0px
+        }
+
+        .top-0 {
+            top: 0px
+        }
+
+        .bottom-0 {
+            bottom: 0px
+        }
+
+        .bottom-1\/4 {
+            bottom: 25%
+        }
+
+        .bottom-8 {
+            bottom: 2rem
+        }
+
+        .left-0 {
+            left: 0px
+        }
+
+        .left-4 {
+            left: 1rem
+        }
+
+        .right-0 {
+            right: 0px
+        }
+
+        .right-8 {
+            right: 2rem
+        }
+
+        .top-1\/4 {
+            top: 25%
+        }
+
+        .top-4 {
+            top: 1rem
+        }
+
+        .z-50 {
+            z-index: 50
+        }
+
+        .-z-10 {
+            z-index: -10
+        }
+
+        .-z-50 {
+            z-index: -50
+        }
+
+        .z-10 {
+            z-index: 10
+        }
+
+        .z-20 {
+            z-index: 20
+        }
+
+        .z-40 {
+            z-index: 40
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .mb-1 {
+            margin-bottom: 0.25rem
+        }
+
+        .mb-10 {
+            margin-bottom: 2.5rem
+        }
+
+        .mb-16 {
+            margin-bottom: 4rem
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem
+        }
+
+        .mb-20 {
+            margin-bottom: 5rem
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem
+        }
+
+        .mt-4 {
+            margin-top: 1rem
+        }
+
+        .mt-8 {
+            margin-top: 2rem
+        }
+
+        .mt-auto {
+            margin-top: auto
+        }
+
+        .flex {
+            display: flex
+        }
+
+        .grid {
+            display: grid
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .h-10 {
+            height: 2.5rem
+        }
+
+        .h-2 {
+            height: 0.5rem
+        }
+
+        .h-24 {
+            height: 6rem
+        }
+
+        .h-40 {
+            height: 10rem
+        }
+
+        .h-48 {
+            height: 12rem
+        }
+
+        .h-96 {
+            height: 24rem
+        }
+
+        .h-\[1024px\] {
+            height: 1024px
+        }
+
+        .h-\[600px\] {
+            height: 600px
+        }
+
+        .h-\[800px\] {
+            height: 800px
+        }
+
+        .h-full {
+            height: 100%
+        }
+
+        .min-h-\[1024px\] {
+            min-height: 1024px
+        }
+
+        .w-full {
+            width: 100%
+        }
+
+        .w-10 {
+            width: 2.5rem
+        }
+
+        .w-2 {
+            width: 0.5rem
+        }
+
+        .w-24 {
+            width: 6rem
+        }
+
+        .w-72 {
+            width: 18rem
+        }
+
+        .w-96 {
+            width: 24rem
+        }
+
+        .w-\[600px\] {
+            width: 600px
+        }
+
+        .w-\[78\%\] {
+            width: 78%
+        }
+
+        .w-\[800px\] {
+            width: 800px
+        }
+
+        .max-w-\[1920px\] {
+            max-width: 1920px
+        }
+
+        .max-w-2xl {
+            max-width: 42rem
+        }
+
+        .max-w-6xl {
+            max-width: 72rem
+        }
+
+        .flex-1 {
+            flex: 1 1 0%
+        }
+
+        .-rotate-90 {
+            --tw-rotate: -90deg;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .5
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr))
+        }
+
+        .flex-col {
+            flex-direction: column
+        }
+
+        .items-start {
+            align-items: flex-start
+        }
+
+        .items-end {
+            align-items: flex-end
+        }
+
+        .items-center {
+            align-items: center
+        }
+
+        .items-baseline {
+            align-items: baseline
+        }
+
+        .justify-center {
+            justify-content: center
+        }
+
+        .justify-between {
+            justify-content: space-between
+        }
+
+        .gap-8 {
+            gap: 2rem
+        }
+
+        .gap-1 {
+            gap: 0.25rem
+        }
+
+        .gap-2 {
+            gap: 0.5rem
+        }
+
+        .gap-3 {
+            gap: 0.75rem
+        }
+
+        .gap-4 {
+            gap: 1rem
+        }
+
+        .gap-6 {
+            gap: 1.5rem
+        }
+
+        .overflow-hidden {
+            overflow: hidden
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem
+        }
+
+        .rounded-3xl {
+            border-radius: 1.5rem
+        }
+
+        .rounded-full {
+            border-radius: 0.75rem
+        }
+
+        .rounded-xl {
+            border-radius: 0.5rem
+        }
+
+        .rounded-r-full {
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem
+        }
+
+        .border {
+            border-width: 1px
+        }
+
+        .border-b-2 {
+            border-bottom-width: 2px
+        }
+
+        .border-l-4 {
+            border-left-width: 4px
+        }
+
+        .border-t {
+            border-top-width: 1px
+        }
+
+        .border-dashed {
+            border-style: dashed
+        }
+
+        .border-\[\#FF3131\] {
+            --tw-border-opacity: 1;
+            border-color: rgb(255 49 49 / var(--tw-border-opacity, 1))
+        }
+
+        .border-zinc-800 {
+            --tw-border-opacity: 1;
+            border-color: rgb(39 39 42 / var(--tw-border-opacity, 1))
+        }
+
+        .border-zinc-800\/50 {
+            border-color: rgb(39 39 42 / 0.5)
+        }
+
+        .bg-zinc-900\/50 {
+            background-color: rgb(24 24 27 / 0.5)
+        }
+
+        .bg-zinc-950 {
+            --tw-bg-opacity: 1;
+            background-color: rgb(9 9 11 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-zinc-950\/80 {
+            background-color: rgb(9 9 11 / 0.8)
+        }
+
+        .bg-\[\#FF3131\] {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 49 49 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-\[\#FF3131\]\/10 {
+            background-color: rgb(255 49 49 / 0.1)
+        }
+
+        .bg-\[\#FF3131\]\/5 {
+            background-color: rgb(255 49 49 / 0.05)
+        }
+
+        .bg-secondary-container\/10 {
+            background-color: rgb(0 217 255 / 0.1)
+        }
+
+        .bg-secondary-container\/5 {
+            background-color: rgb(0 217 255 / 0.05)
+        }
+
+        .bg-zinc-800 {
+            --tw-bg-opacity: 1;
+            background-color: rgb(39 39 42 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-zinc-800\/50 {
+            background-color: rgb(39 39 42 / 0.5)
+        }
+
+        .bg-zinc-900 {
+            --tw-bg-opacity: 1;
+            background-color: rgb(24 24 27 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-zinc-900\/20 {
+            background-color: rgb(24 24 27 / 0.2)
+        }
+
+        .bg-zinc-900\/30 {
+            background-color: rgb(24 24 27 / 0.3)
+        }
+
+        .bg-zinc-900\/40 {
+            background-color: rgb(24 24 27 / 0.4)
+        }
+
+        .bg-gradient-to-br {
+            background-image: linear-gradient(to bottom right, var(--tw-gradient-stops))
+        }
+
+        .bg-gradient-to-r {
+            background-image: linear-gradient(to right, var(--tw-gradient-stops))
+        }
+
+        .bg-gradient-to-t {
+            background-image: linear-gradient(to top, var(--tw-gradient-stops))
+        }
+
+        .from-\[\#FF3131\] {
+            --tw-gradient-from: #FF3131 var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(255 49 49 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .from-zinc-900 {
+            --tw-gradient-from: #18181b var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(24 24 27 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .from-zinc-950 {
+            --tw-gradient-from: #09090b var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(9 9 11 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .to-\[\#ff544b\] {
+            --tw-gradient-to: #ff544b var(--tw-gradient-to-position)
+        }
+
+        .to-transparent {
+            --tw-gradient-to: transparent var(--tw-gradient-to-position)
+        }
+
+        .to-zinc-950 {
+            --tw-gradient-to: #09090b var(--tw-gradient-to-position)
+        }
+
+        .object-cover {
+            object-fit: cover
+        }
+
+        .p-2 {
+            padding: 0.5rem
+        }
+
+        .p-4 {
+            padding: 1rem
+        }
+
+        .p-5 {
+            padding: 1.25rem
+        }
+
+        .p-6 {
+            padding: 1.5rem
+        }
+
+        .p-8 {
+            padding: 2rem
+        }
+
+        .px-8 {
+            padding-left: 2rem;
+            padding-right: 2rem
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem
+        }
+
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem
+        }
+
+        .py-1 {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem
+        }
+
+        .py-3 {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem
+        }
+
+        .pb-1 {
+            padding-bottom: 0.25rem
+        }
+
+        .pb-8 {
+            padding-bottom: 2rem
+        }
+
+        .pr-2 {
+            padding-right: 0.5rem
+        }
+
+        .pt-24 {
+            padding-top: 6rem
+        }
+
+        .pt-6 {
+            padding-top: 1.5rem
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .text-right {
+            text-align: right
+        }
+
+        .font-body {
+            font-family: Inter
+        }
+
+        .font-headline {
+            font-family: Space Grotesk
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem
+        }
+
+        .text-5xl {
+            font-size: 3rem;
+            line-height: 1
+        }
+
+        .text-6xl {
+            font-size: 3.75rem;
+            line-height: 1
+        }
+
+        .text-9xl {
+            font-size: 8rem;
+            line-height: 1
+        }
+
+        .text-\[10px\] {
+            font-size: 10px
+        }
+
+        .text-\[8px\] {
+            font-size: 8px
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+            line-height: 1.75rem
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+            line-height: 1rem
+        }
+
+        .font-black {
+            font-weight: 900
+        }
+
+        .font-medium {
+            font-weight: 500
+        }
+
+        .font-bold {
+            font-weight: 700
+        }
+
+        .font-light {
+            font-weight: 300
+        }
+
+        .uppercase {
+            text-transform: uppercase
+        }
+
+        .italic {
+            font-style: italic
+        }
+
+        .leading-none {
+            line-height: 1
+        }
+
+        .leading-relaxed {
+            line-height: 1.625
+        }
+
+        .tracking-tight {
+            letter-spacing: -0.025em
+        }
+
+        .tracking-tighter {
+            letter-spacing: -0.05em
+        }
+
+        .tracking-widest {
+            letter-spacing: 0.1em
+        }
+
+        .text-\[\#FF3131\] {
+            --tw-text-opacity: 1;
+            color: rgb(255 49 49 / var(--tw-text-opacity, 1))
+        }
+
+        .text-on-surface {
+            --tw-text-opacity: 1;
+            color: rgb(226 226 226 / var(--tw-text-opacity, 1))
+        }
+
+        .text-zinc-500 {
+            --tw-text-opacity: 1;
+            color: rgb(113 113 122 / var(--tw-text-opacity, 1))
+        }
+
+        .text-secondary-container {
+            --tw-text-opacity: 1;
+            color: rgb(0 217 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-white {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .text-zinc-400 {
+            --tw-text-opacity: 1;
+            color: rgb(161 161 170 / var(--tw-text-opacity, 1))
+        }
+
+        .text-zinc-600 {
+            --tw-text-opacity: 1;
+            color: rgb(82 82 91 / var(--tw-text-opacity, 1))
+        }
+
+        .text-zinc-800 {
+            --tw-text-opacity: 1;
+            color: rgb(39 39 42 / var(--tw-text-opacity, 1))
+        }
+
+        .opacity-10 {
+            opacity: 0.1
+        }
+
+        .mix-blend-overlay {
+            mix-blend-mode: overlay
+        }
+
+        .shadow-\[0_20px_50px_rgba\(255\2c 49\2c 49\2c 0\.05\)\] {
+            --tw-shadow: 0 20px 50px rgba(255, 49, 49, 0.05);
+            --tw-shadow-colored: 0 20px 50px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[0_0_15px_rgba\(255\2c 49\2c 49\2c 0\.5\)\] {
+            --tw-shadow: 0 0 15px rgba(255, 49, 49, 0.5);
+            --tw-shadow-colored: 0 0 15px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[0_0_25px_rgba\(255\2c 49\2c 49\2c 0\.3\)\] {
+            --tw-shadow: 0 0 25px rgba(255, 49, 49, 0.3);
+            --tw-shadow-colored: 0 0 25px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[0_10px_40px_rgba\(255\2c 49\2c 49\2c 0\.4\)\] {
+            --tw-shadow: 0 10px 40px rgba(255, 49, 49, 0.4);
+            --tw-shadow-colored: 0 10px 40px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[10px_0_30px_rgba\(0\2c 0\2c 0\2c 0\.5\)\] {
+            --tw-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+            --tw-shadow-colored: 10px 0 30px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[inset_0_0_20px_rgba\(255\2c 49\2c 49\2c 0\.1\)\] {
+            --tw-shadow: inset 0 0 20px rgba(255, 49, 49, 0.1);
+            --tw-shadow-colored: inset 0 0 20px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-lg {
+            --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .shadow-\[\#FF3131\]\/20 {
+            --tw-shadow-color: rgb(255 49 49 / 0.2);
+            --tw-shadow: var(--tw-shadow-colored)
+        }
+
+        .blur-\[120px\] {
+            --tw-blur: blur(120px);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .blur-\[150px\] {
+            --tw-blur: blur(150px);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .backdrop-blur-2xl {
+            --tw-backdrop-blur: blur(40px);
+            -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+            backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+        }
+
+        .backdrop-blur-md {
+            --tw-backdrop-blur: blur(12px);
+            -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+            backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+        }
+
+        .backdrop-blur-xl {
+            --tw-backdrop-blur: blur(24px);
+            -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+            backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+        }
+
+        .backdrop-filter {
+            -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+            backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+        }
+
+        .transition-colors {
+            transition-property: color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .transition-transform {
+            transition-property: transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .duration-200 {
+            transition-duration: 200ms
+        }
+
+        .duration-300 {
+            transition-duration: 300ms
+        }
+
+        .duration-500 {
+            transition-duration: 500ms
+        }
+
+        .duration-700 {
+            transition-duration: 700ms
+        }
+
+        .selection\:bg-primary-container *::selection {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 84 75 / var(--tw-bg-opacity, 1))
+        }
+
+        .selection\:text-white *::selection {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .selection\:bg-primary-container::selection {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 84 75 / var(--tw-bg-opacity, 1))
+        }
+
+        .selection\:text-white::selection {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:scale-110:hover {
+            --tw-scale-x: 1.1;
+            --tw-scale-y: 1.1;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .hover\:border-\[\#FF3131\]\/30:hover {
+            border-color: rgb(255 49 49 / 0.3)
+        }
+
+        .hover\:bg-\[\#FF3131\]\/20:hover {
+            background-color: rgb(255 49 49 / 0.2)
+        }
+
+        .hover\:bg-zinc-800\/30:hover {
+            background-color: rgb(39 39 42 / 0.3)
+        }
+
+        .hover\:bg-zinc-900\/20:hover {
+            background-color: rgb(24 24 27 / 0.2)
+        }
+
+        .hover\:text-zinc-200:hover {
+            --tw-text-opacity: 1;
+            color: rgb(228 228 231 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:text-\[\#FF3131\]:hover {
+            --tw-text-opacity: 1;
+            color: rgb(255 49 49 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:text-white:hover {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .hover\:shadow-\[0_0_40px_rgba\(255\2c 49\2c 49\2c 0\.1\)\]:hover {
+            --tw-shadow: 0 0 40px rgba(255, 49, 49, 0.1);
+            --tw-shadow-colored: 0 0 40px var(--tw-shadow-color);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+        }
+
+        .hover\:brightness-110:hover {
+            --tw-brightness: brightness(1.1);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .active\:translate-x-1:active {
+            --tw-translate-x: 0.25rem;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .active\:scale-95:active {
+            --tw-scale-x: .95;
+            --tw-scale-y: .95;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        .group:hover .group-hover\:scale-105 {
+            --tw-scale-x: 1.05;
+            --tw-scale-y: 1.05;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+        }
+
+        @media (min-width: 768px) {
+            .md\:col-span-2 {
+                grid-column: span 2 / span 2
+            }
+
+            .md\:flex {
+                display: flex
+            }
+
+            .md\:w-1\/2 {
+                width: 50%
+            }
+
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .md\:flex-row {
+                flex-direction: row
+            }
+
+            .md\:p-12 {
+                padding: 3rem
+            }
+
+            .md\:text-7xl {
+                font-size: 4.5rem;
+                line-height: 1
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:ml-72 {
+                margin-left: 18rem
+            }
+
+            .lg\:block {
+                display: block
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .xl\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="bg-zinc-950 font-body text-on-surface min-h-[1024px] selection:bg-primary-container selection:text-white"
+    data-stitch-vh="min-h-[1024px]===min-h-screen" data-mode="connect">
+    <!-- TopNavBar -->
+    <nav
+        class="bg-zinc-950/80 backdrop-blur-2xl docked full-width top-0 sticky z-50 shadow-[0_20px_50px_rgba(255,49,49,0.05)]">
+        <div class="flex items-center justify-between w-full px-8 py-4 max-w-[1920px] mx-auto">
+            <div class="flex-shrink-0 w-32 hidden md:block"></div>
+
+            <div class="hidden md:flex flex-1 justify-center items-center">
+                <div
+                    class="bg-white/5 px-6 py-2 rounded-full border border-white/10 backdrop-blur-md flex items-center gap-8 shadow-2xl">
+                    <a class="text-zinc-500 font-medium hover:text-zinc-200 transition-colors font-headline text-xs tracking-[0.2em] uppercase"
+                        href="Gym.html">Home</a>
+                    <a class="text-[#FF3131] font-bold font-headline text-xs tracking-[0.2em] uppercase"
+                        href="bulk1.html">Protocol</a>
+                    <a class="text-zinc-500 font-medium hover:text-zinc-200 transition-colors font-headline text-xs tracking-[0.2em] uppercase"
+                        href="Bulkmeal.html">Meals</a>
+                    <a class="text-zinc-500 font-medium hover:text-zinc-200 transition-colors font-headline text-xs tracking-[0.2em] uppercase"
+                        href="supplements.html">Supps</a>
+                </div>
+            </div>
+
+            <div class="flex-shrink-0 w-32 hidden md:flex justify-end">
+                <button
+                    class="bg-[#FF3131] hover:bg-red-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(255,49,49,0.3)]">
+                    JOIN CLUB
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="flex">
+        <!-- SideNavBar -->
+        <aside
+            class="h-[1024px] w-72 fixed left-0 top-0 z-40 bg-zinc-950 bg-zinc-900/40 shadow-[10px_0_30px_rgba(0,0,0,0.5)] hidden lg:block"
+            data-stitch-vh="h-[1024px]===h-screen">
+            <div class="flex flex-col h-full pt-24 pb-8">
+                <div class="px-8 mb-10">
+                    <div class="font-headline tracking-widest text-xs uppercase text-zinc-500 mb-1">ELITE STATUS</div>
+                    <div class="text-[#FF3131] font-bold text-sm">Bulk Phase: Week 4</div>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <a class="flex items-center gap-4 text-zinc-500 py-4 px-6 hover:text-zinc-200 hover:bg-zinc-900/20 transition-all duration-200 active:translate-x-1"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                        <span class="font-headline tracking-widest text-xs uppercase">Dashboard</span>
+                    </a>
+                    <a class="flex items-center gap-4 text-zinc-500 py-4 px-6 hover:text-zinc-200 hover:bg-zinc-900/20 transition-all duration-200 active:translate-x-1"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="fitness_center"><br></span>
+                    </a>
+                    <a class="flex items-center gap-4 bg-zinc-900 text-[#FF3131] rounded-r-full py-4 px-6 border-l-4 border-[#FF3131] shadow-[inset_0_0_20px_rgba(255,49,49,0.1)] active:translate-x-1"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+                        <span class="font-headline tracking-widest text-xs uppercase">Nutrition</span>
+                    </a>
+                    <a class="flex items-center gap-4 text-zinc-500 py-4 px-6 hover:text-zinc-200 hover:bg-zinc-900/20 transition-all duration-200 active:translate-x-1"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="query_stats"><br></span>
+                    </a>
+                    <a class="flex items-center gap-4 text-zinc-500 py-4 px-6 hover:text-zinc-200 hover:bg-zinc-900/20 transition-all duration-200 active:translate-x-1"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                        <span class="font-headline tracking-widest text-xs uppercase"><br></span>
+                    </a>
+                </div>
+                <div class="mt-auto px-6">
+                    <button
+                        class="w-full bg-[#FF3131] text-white py-4 rounded-xl font-headline font-black tracking-widest text-xs uppercase shadow-[0_0_25px_rgba(255,49,49,0.3)] hover:brightness-110 active:scale-95 transition-all">
+                        LOG WORKOUT
+                    </button>
+                    <div class="flex flex-col gap-1 mt-8">
+                        <a class="flex items-center gap-4 text-zinc-500 py-2 px-6 hover:text-zinc-200 font-headline tracking-widest text-xs uppercase"
+                            href="#">
+                            <span class="material-symbols-outlined" data-icon="help">help</span> Support
+                        </a>
+                        <a class="flex items-center gap-4 text-zinc-500 py-2 px-6 hover:text-zinc-200 font-headline tracking-widest text-xs uppercase"
+                            href="#">
+                            <span class="material-symbols-outlined" data-icon="logout">logout</span> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 lg:ml-72 min-h-[1024px] p-8 md:p-12 relative overflow-hidden"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <!-- Cinematic Background Effects -->
+            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FF3131]/5 blur-[120px] -z-10 rounded-full">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary-container/5 blur-[150px] -z-10 rounded-full">
+            </div>
+            <div class="absolute inset-0 bg-smoke pointer-events-none -z-10"></div>
+            <!-- Page Header -->
+            <header class="max-w-6xl mx-auto mb-12 flex flex-col md:flex-row justify-between items-end gap-8">
+                <div>
+                    <h1
+                        class="font-headline text-5xl md:text-7xl font-black text-on-surface tracking-tighter uppercase leading-none mb-4">
+                        BIO-FUELING <span class="text-[#FF3131]">PROTOCOL</span>
+                    </h1>
+                    <p class="text-zinc-400 max-w-xl text-lg font-light leading-relaxed">
+                        Precision-engineered macro-nutrient targeting designed for maximal lean tissue hypertrophy.
+                    </p>
+                </div>
+
+                <!-- Smart Macro Adjustment AI Panel -->
+                <div
+                    class="glass-modal p-6 rounded-3xl w-full md:w-96 border-white/5 shadow-[0_0_50px_rgba(255,49,49,0.1)] reveal-item">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-[#FF3131]/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[#FF3131] text-sm">psychology</span>
+                        </div>
+                        <span
+                            class="font-headline font-bold text-xs uppercase tracking-widest text-[#FF3131]">Bio-Feedback
+                            AI</span>
+                    </div>
+                    <div id="ai-suggestion" class="text-zinc-300 text-sm italic mb-6">"Current protein intake is 15g
+                        below optimal threshold for recovery phase. Suggesting adjustment..."</div>
+                    <button id="smart-optimize"
+                        class="w-full py-3 bg-[#FF3131] text-white rounded-xl font-headline font-black text-[10px] tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-[#FF3131]/20">
+                        Smart Optimize
+                    </button>
+                </div>
+            </header>
+
+            <!-- Animated Progress Timeline -->
+            <section class="max-w-6xl mx-auto mb-16 overflow-hidden">
+                <div class="flex items-center justify-between mb-6 px-2">
+                    <h3 class="font-headline text-xs font-bold uppercase tracking-[0.3em] text-zinc-500">Feeding
+                        Timeline</h3>
+                    <span id="timeline-progress" class="text-[#FF3131] font-bold font-headline text-xs">40%
+                        COMPLETE</span>
+                </div>
+                <div class="relative px-4">
+                    <div class="absolute top-1/2 left-4 right-4 h-[2px] bg-zinc-800 -translate-y-1/2"></div>
+                    <div id="timeline-track"
+                        class="absolute top-1/2 left-4 h-[2px] bg-[#FF3131] -translate-y-1/2 w-[40%] transition-all duration-1000 shadow-[0_0_15px_rgba(255,49,49,0.5)]">
+                    </div>
+
+                    <div
+                        class="flex justify-between items-center relative z-10 timeline-scroll overflow-x-auto gap-12 py-4">
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(0)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-[#FF3131] glow-node border-4 border-zinc-950 transition-all duration-500">
+                            </div>
+                            <span class="text-[8px] font-black uppercase text-white">07:00</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(1)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-[#FF3131] glow-node border-4 border-zinc-950 transition-all duration-500">
+                            </div>
+                            <span class="text-[8px] font-black uppercase text-white">10:30</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(2)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-zinc-800 border-4 border-zinc-950 group-hover:bg-[#FF3131]/50 transition-all duration-500">
+                            </div>
+                            <span
+                                class="text-[8px] font-black uppercase text-zinc-600 group-hover:text-zinc-400">13:30</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(3)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-zinc-800 border-4 border-zinc-950 group-hover:bg-[#FF3131]/50 transition-all duration-500">
+                            </div>
+                            <span
+                                class="text-[8px] font-black uppercase text-zinc-600 group-hover:text-zinc-400">16:30</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(4)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-zinc-800 border-4 border-zinc-950 group-hover:bg-[#FF3131]/50 transition-all duration-500">
+                            </div>
+                            <span
+                                class="text-[8px] font-black uppercase text-zinc-600 group-hover:text-zinc-400">19:30</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer" onclick="completeNode(5)">
+                            <div
+                                class="w-4 h-4 rounded-full bg-zinc-800 border-4 border-zinc-950 group-hover:bg-[#FF3131]/50 transition-all duration-500">
+                            </div>
+                            <span
+                                class="text-[8px] font-black uppercase text-zinc-600 group-hover:text-zinc-400">22:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hydration + Supp Tracker Section -->
+            <section class="max-w-6xl mx-auto mb-20 grid md:grid-cols-2 gap-8 reveal-item">
+                <!-- Hydration Tracker -->
+                <div class="glass-modal p-8 rounded-3xl relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h3 class="font-headline text-zinc-500 uppercase tracking-widest text-xs mb-1">Hydration
+                                Matrix</h3>
+                            <div class="text-4xl font-black font-headline"><span id="water-count">2.4</span>/4.0 L</div>
+                        </div>
+                        <button onclick="addWater()"
+                            class="w-12 h-12 rounded-2xl bg-[#00d9ff]/20 flex items-center justify-center hover:scale-110 active:scale-95 transition-all text-[#00d9ff]">
+                            <span class="material-symbols-outlined">water_drop</span>
+                        </button>
+                    </div>
+                    <div
+                        class="h-40 w-full bg-zinc-900/50 rounded-2xl relative overflow-hidden flex flex-col justify-end">
+                        <div id="water-fill"
+                            class="bg-gradient-to-t from-[#00d9ff] to-blue-400 w-full liquid-fill relative"
+                            style="height: 60%;">
+                            <div class="absolute top-0 left-0 w-full h-2 bg-white/20 blur-sm"></div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">Fluid Status:
+                                Optimized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supplement Tracker -->
+                <div class="glass-modal p-8 rounded-3xl">
+                    <h3 class="font-headline text-zinc-500 uppercase tracking-widest text-xs mb-6">Supplement Regimen
+                    </h3>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 group hover:border-[#FF3131]/30 transition-all cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[#FF3131]">pill</span>
+                                <div>
+                                    <div class="text-sm font-bold uppercase tracking-tight">Omega-3 Complex</div>
+                                    <div class="text-[10px] text-zinc-500 uppercase">Timing: With Meal 01</div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-[#FF3131]">check_circle</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 group hover:border-[#FF3131]/30 transition-all cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-zinc-500">medication</span>
+                                <div>
+                                    <div class="text-sm font-bold uppercase tracking-tight text-zinc-300">Creatine HCL
+                                    </div>
+                                    <div class="text-[10px] text-zinc-500 uppercase">Timing: Intra-Workout</div>
+                                </div>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-zinc-700 group-hover:text-[#FF3131] transition-colors">pending</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Macro Summary Grid -->
+            <section class="max-w-6xl mx-auto mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <!-- Calories Main -->
+                    <div
+                        class="md:col-span-2 bg-zinc-900/40 backdrop-blur-md p-8 rounded-2xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-9xl text-[#FF3131]" data-icon="bolt">bolt</span>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="font-headline text-zinc-500 uppercase tracking-widest text-xs mb-2">Total Energy
+                                Intake</h3>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-6xl font-black font-headline text-on-surface">3,850</span>
+                                <span class="text-[#FF3131] font-headline font-bold text-xl uppercase">kcal</span>
+                            </div>
+                            <div class="mt-8 w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                                <div
+                                    class="h-full bg-gradient-to-r from-[#FF3131] to-[#ff544b] w-[78%] shadow-[0_0_15px_rgba(255,49,49,0.5)]">
+                                </div>
+                            </div>
+                            <div
+                                class="mt-4 flex justify-between text-xs font-bold uppercase tracking-tighter text-zinc-500">
+                                <span>Target: 4,200</span>
+                                <span>78% Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Macro Card: Protein -->
+                    <div class="bg-zinc-900/40 backdrop-blur-md p-6 rounded-2xl border border-zinc-800/50">
+                        <h3 class="font-headline text-zinc-500 uppercase tracking-widest text-xs mb-6">Protein</h3>
+                        <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+                            <svg class="absolute inset-0 w-full h-full -rotate-90">
+                                <circle class="text-zinc-800" cx="48" cy="48" fill="transparent" r="40"
+                                    stroke="currentColor" stroke-width="6"></circle>
+                                <circle class="text-[#FF3131] shadow-lg" cx="48" cy="48" fill="transparent" r="40"
+                                    stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8"
+                                    stroke-width="6"></circle>
+                            </svg>
+                            <span class="font-headline text-2xl font-bold">215g</span>
+                        </div>
+                        <div class="text-center font-headline text-xs text-zinc-400 uppercase tracking-tighter">75% of
+                            target</div>
+                    </div>
+                    <!-- Macro Card: Carbs -->
+                    <div class="bg-zinc-900/40 backdrop-blur-md p-6 rounded-2xl border border-zinc-800/50">
+                        <h3 class="font-headline text-zinc-500 uppercase tracking-widest text-xs mb-6">Carbohydrates
+                        </h3>
+                        <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+                            <svg class="absolute inset-0 w-full h-full -rotate-90">
+                                <circle class="text-zinc-800" cx="48" cy="48" fill="transparent" r="40"
+                                    stroke="currentColor" stroke-width="6"></circle>
+                                <circle class="text-secondary-container" cx="48" cy="48" fill="transparent" r="40"
+                                    stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="125.6"
+                                    stroke-width="6"></circle>
+                            </svg>
+                            <span class="font-headline text-2xl font-bold">480g</span>
+                        </div>
+                        <div class="text-center font-headline text-xs text-zinc-400 uppercase tracking-tighter">50% of
+                            target</div>
+                    </div>
+                </div>
+            </section>
+            <!-- Daily Meal Breakdown -->
+            <section class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-headline text-3xl font-black tracking-tight uppercase">DAILY FEEDING STATIONS</h2>
+                    <button class="text-zinc-500 hover:text-white flex items-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined" data-icon="edit_calendar">edit_calendar</span>
+                        <span class="font-headline text-xs uppercase tracking-widest">Adjust Protocol</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <!-- Meal 1 -->
+                    <div
+                        class="group bg-zinc-900/30 backdrop-blur-xl rounded-3xl overflow-hidden hover:shadow-[0_0_40px_rgba(255,49,49,0.1)] transition-all duration-500">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent z-10"></div>
+                            <img alt="Protein Pancakes with Berries"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                data-alt="Close-up of fluffy protein pancakes topped with fresh blueberries and a drizzle of sugar-free syrup on a dark textured plate"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_YSSV0OJA5t5QldL2OP80t02I76RC2TF1CqzDxtE4VizJPinbYbb7DW5WWrbxDRR7s8S0ph0aAZHfEM8giTngSrh3bpWJXj-XGnnPYrBoW2m5Q-lPvPKOJ_oqvK9MQmGsAG5gri4IPwMzOrO3r8kqXitM53nauHmugzB1sSZgk2bljNF7MqGixkqpuVojgZ7q9aw9DzHH2nRm-yGRRIPUsmgex_p-aW7m7HRr2cN0SEpWGk7WvBXa-kxpLQp4BtHDQAeBQiU96ZY">
+                            <div
+                                class="absolute top-4 left-4 z-20 bg-zinc-950/80 px-3 py-1 rounded-full text-[10px] font-bold font-headline tracking-widest uppercase border border-zinc-800 text-zinc-400">
+                                MEAL 01: 07:00 AM</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline text-xl font-bold mb-4 uppercase tracking-tight">KINETIC OAT STACK
+                            </h3>
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex flex-col">
+                                    <span class="text-3xl font-black font-headline text-[#FF3131]">720</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">calories</span>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">45g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">PRO
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">85g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">CARB
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">12g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">FAT
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-3 bg-zinc-800/50 hover:bg-[#FF3131]/20 hover:text-[#FF3131] rounded-xl font-headline font-bold text-[10px] tracking-widest uppercase transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm"
+                                    data-icon="check_circle">check_circle</span> MARK CONSUMED
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Meal 2 -->
+                    <div
+                        class="group bg-zinc-900/30 backdrop-blur-xl rounded-3xl overflow-hidden hover:shadow-[0_0_40px_rgba(255,49,49,0.1)] transition-all duration-500">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent z-10"></div>
+                            <img alt="Beef and Rice Bowl"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                data-alt="Top-down view of lean ground beef with jasmine rice and roasted broccoli in a matte black bowl under dramatic spotlight"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdkDDXQbzf3Oh7X0NV2AnYubh48qRzP66RIdxpnJpvAFUU_5uGYM6_ZhHJlOdef1K6rk-qEbWEe4433ptJcJPPexOsDLSMxoD2UtLPA9arIjR0EAPE7_F__vEG8dvL6I6LImZGTW8KXVO1QtLYe04EnH24bfEuELl0nvIVQto4zg10CBx7F_EgAI2w-WW8jFSm18Wm9NrywjQkLkfwMLfx_a-6rAmUUk1M7BbdSkVsMo_P-4n3MXohshM2FzIzxIo-XUlRVS1PMCQ">
+                            <div
+                                class="absolute top-4 left-4 z-20 bg-zinc-950/80 px-3 py-1 rounded-full text-[10px] font-bold font-headline tracking-widest uppercase border border-zinc-800 text-zinc-400">
+                                MEAL 02: 10:30 AM</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline text-xl font-bold mb-4 uppercase tracking-tight">ANABOLIC BEEF BOWL
+                            </h3>
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex flex-col">
+                                    <span class="text-3xl font-black font-headline text-[#FF3131]">950</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">calories</span>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">65g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">PRO
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">110g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">CARB
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">18g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">FAT
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-3 bg-[#FF3131] text-white rounded-xl font-headline font-bold text-[10px] tracking-widest uppercase shadow-lg shadow-[#FF3131]/20 transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm" data-icon="restaurant"
+                                    style="font-variation-settings: 'FILL' 1;">restaurant</span> LOG FEEDING
+                            </button>
+                            <button onclick="openSwapModal(1)"
+                                class="w-full mt-2 py-2 text-[8px] font-black uppercase tracking-widest text-zinc-600 hover:text-white transition-colors">
+                                Swap Meal Options
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Meal 3 -->
+                    <div
+                        class="group bg-zinc-900/30 backdrop-blur-xl rounded-3xl overflow-hidden hover:shadow-[0_0_40px_rgba(255,49,49,0.1)] transition-all duration-500">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent z-10"></div>
+                            <img alt="Mass Gainer Shake"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                data-alt="Dynamic shot of a thick chocolate protein shake being poured into a shaker with splashes and ingredients like almonds nearby"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiFi9SFRY06UGEab9lBC-WIDeuxNC8pDCTGvXlwDnjaDu3vrebrPwviJbiaD_-QDdI2L9kd19Rh_RBO4Jq_fnkRVRs3khHglm-LjFxmOSaYe5aCSbNbZUEi1yTahmoAKcUGLcMKvov8K4qM9fqG2VC7zYmZ8XNgTA5m-9iIjj3X9F9JRtG73mXI4wgOwc0xcOIHjiYJ2behBek0Fqizr_Vt_0XNrIKc-Vbe7DyDYElGMuzfp0pwEDq5C4gG44AVXXyONb4Q7bTk34">
+                            <div
+                                class="absolute top-4 left-4 z-20 bg-zinc-950/80 px-3 py-1 rounded-full text-[10px] font-bold font-headline tracking-widest uppercase border border-zinc-800 text-zinc-400">
+                                MEAL 03: 01:30 PM</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline text-xl font-bold mb-4 uppercase tracking-tight">VOID MASS
+                                GENERATOR</h3>
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex flex-col">
+                                    <span class="text-3xl font-black font-headline text-[#FF3131]">580</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">calories</span>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">50g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">PRO
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">70g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">CARB
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-lg font-bold text-on-surface">8g</div>
+                                        <div class="text-[8px] uppercase tracking-widest text-zinc-500 font-bold">FAT
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-3 bg-zinc-800/50 hover:bg-[#FF3131]/20 hover:text-[#FF3131] rounded-xl font-headline font-bold text-[10px] tracking-widest uppercase transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm"
+                                    data-icon="check_circle">check_circle</span> MARK CONSUMED
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Meal 4 (Bento Style) -->
+                    <div
+                        class="md:col-span-2 group bg-zinc-900/20 backdrop-blur-md rounded-3xl p-8 border border-dashed border-zinc-800 flex flex-col md:flex-row items-center gap-8 hover:border-[#FF3131]/30 transition-colors">
+                        <div class="w-full md:w-1/2">
+                            <h3 class="font-headline text-2xl font-black mb-2 uppercase tracking-tighter">POST-WORKOUT
+                                <span class="text-secondary-container">RECOVERY ENGINE</span>
+                            </h3>
+                            <p class="text-zinc-500 text-sm mb-6 leading-relaxed">High-glycemic carbohydrates to spike
+                                insulin and shuttle amino acids directly into depleted muscle fibers.</p>
+                            <div class="flex gap-6">
+                                <div>
+                                    <div class="text-2xl font-black font-headline text-on-surface">620</div>
+                                    <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">CALORIES
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-black font-headline text-on-surface">40g</div>
+                                    <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">WHEY ISO
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-black font-headline text-on-surface">90g</div>
+                                    <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">MALTO
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 h-40 bg-zinc-900 rounded-2xl relative overflow-hidden">
+                            <img alt="Post workout nutrition" class="w-full h-full object-cover mix-blend-overlay"
+                                data-alt="Abstract cinematic macro shot of crystalline powder and fresh fruit, high contrast lighting with blue and red neon highlights"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzQItiWrXU3qF9sQR3UizThDUhyXhbj04giR-9uo1Bpanmex_dQtW6sXWh2pMK8LW1zeokziJ6-Xvaxj_VO56i8SeVpzwBwkxsU_ocFiiMqX09jaIM0iO-Vv3m1YNhwjxcjT54ruV21k5bwHe0m-LmiJL5LAVodiawRjfQZkAOjjTqMc-c47magngOQL3R2SRa_zKGR1qraiqWP7NgcjJjnirdmHvH5-2kcEXzg7oy0UduVWxweTyG5pS42EPepkdYp-iqyA9dnwg">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-[#FF3131]"
+                                    data-icon="electric_bolt"
+                                    style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Meal 5 (Focused Info) -->
+                    <div
+                        class="bg-gradient-to-br from-zinc-900 to-zinc-950 p-8 rounded-3xl border border-zinc-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="material-symbols-outlined text-[#FF3131] text-3xl"
+                                    data-icon="bedtime">bedtime</span>
+                                <span
+                                    class="text-[10px] font-headline font-black text-zinc-600 tracking-widest uppercase">LAST
+                                    CALL: 22:00</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold uppercase mb-2">CASEIN SLOW-BURN</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed italic">"Optimal nitrogen balance maintained
+                                throughout the circadian fasting window."</p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-zinc-800/50">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <div class="text-sm font-headline text-zinc-500 uppercase font-bold mb-1">Status
+                                    </div>
+                                    <div class="text-[#FF3131] font-headline font-bold text-xs flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-[#FF3131] animate-pulse"></span> PENDING
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-headline text-zinc-500 uppercase font-bold mb-1">Total
+                                        Protein</div>
+                                    <div class="text-2xl font-black font-headline">55g</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Bottom Floating Action -->
+            <div class="fixed bottom-8 right-8 z-50">
+                <button
+                    class="bg-[#FF3131] text-white p-5 rounded-full shadow-[0_10px_40px_rgba(255,49,49,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center gap-3">
+                    <span class="material-symbols-outlined" data-icon="add"
+                        style="font-variation-settings: 'wght' 700;">add</span>
+                    <span class="font-headline font-bold uppercase tracking-widest text-xs pr-2">Add Supplement</span>
+                </button>
+            </div>
+        </main>
+    </div>
+    <!-- Background Cinematic Highlights -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-50">
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-[#FF3131]/10 blur-[150px] rounded-full"></div>
+        <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-secondary-container/10 blur-[150px] rounded-full"></div>
+    </div>
+    <!-- Meal Swap Modal -->
+    <div id="swap-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeSwapModal()"></div>
+        <div class="glass-modal w-full max-w-2xl rounded-[40px] p-10 relative z-10 scale-90 opacity-0"
+            id="modal-content">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="font-headline text-3xl font-black uppercase italic tracking-tighter">Swap <span
+                        class="text-[#FF3131]">Alternatives</span></h2>
+                <button onclick="closeSwapModal()" class="text-zinc-500 hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div onclick="selectMeal('Anabolic Beef Bowl', '950 kcal', '65g Pro', 'media__1776721943000.png')"
+                    class="group p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-[#FF3131] transition-all cursor-pointer">
+                    <div class="text-xs font-bold text-[#FF3131] mb-2 uppercase tracking-widest">Option A</div>
+                    <div class="text-xl font-black uppercase mb-4">Oreo Dream Shake</div>
+                    <div class="flex gap-4 text-[10px] font-bold text-zinc-500 uppercase">
+                        <span>950 KCAL</span>
+                        <span>65G PRO</span>
+                    </div>
+                </div>
+                <div onclick="selectMeal('Steak & Eggs', '880 kcal', '70g Pro', 'rolled_oats_floating_1776721773006.png')"
+                    class="group p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-[#FF3131] transition-all cursor-pointer">
+                    <div class="text-xs font-bold text-[#FF3131] mb-2 uppercase tracking-widest">Option B</div>
+                    <div class="text-xl font-black uppercase mb-4">Ribeye Bio-Fuel</div>
+                    <div class="flex gap-4 text-[10px] font-bold text-zinc-500 uppercase">
+                        <span>880 KCAL</span>
+                        <span>70G PRO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Background Canvas -->
+    <div id="bg-canvas-container" class="fixed inset-0 z-[-5] pointer-events-none"></div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. Smart Macro AI Logic ---
+        const smartOptBtn = document.getElementById('smart-optimize');
+        if (smartOptBtn) {
+            smartOptBtn.addEventListener('click', () => {
+                gsap.to('#ai-suggestion', {
+                    opacity: 0, y: -10, duration: 0.3, onComplete: () => {
+                        document.getElementById('ai-suggestion').innerText = '"Protocol optimized. Carb cycle initiated for afternoon hypertrophy window. Total calories adjusted to 4,200."';
+                        gsap.to('#ai-suggestion', { opacity: 1, y: 0, duration: 0.5 });
+                    }
+                });
+                // Update stats bars
+                gsap.to('.h-full.bg-gradient-to-r', { width: '100%', duration: 1.5, ease: "power4.out" });
+                const macroLabels = document.querySelectorAll('.text-center.font-headline');
+                if (macroLabels.length > 0) macroLabels[0].innerText = "100% of target (Optimized)";
+            });
+        }
+
+        // --- 2. Hydration Tracker ---
+        let water = 2.4;
+        window.addWater = function () {
+            if (water < 4.0) {
+                water += 0.2;
+                document.getElementById('water-count').innerText = water.toFixed(1);
+                document.getElementById('water-fill').style.height = `${(water / 4.0) * 100}%`;
+                gsap.from('#water-fill', { scaleY: 0.9, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+            }
+        }
+
+        // --- 3. Timeline Management ---
+        window.completeNode = function (index) {
+            const nodes = document.querySelectorAll('.timeline-scroll > div > div');
+            if (nodes[index]) {
+                nodes[index].className = 'w-4 h-4 rounded-full bg-[#FF3131] glow-node border-4 border-zinc-950 transition-all duration-500';
+                const progress = ((index + 1) / nodes.length) * 100;
+                document.getElementById('timeline-track').style.width = `${progress}%`;
+                document.getElementById('timeline-progress').innerText = `${Math.round(progress)}% COMPLETE`;
+            }
+        }
+
+        // --- 4. Meal Swap Logic ---
+        let activeMealIndex = null;
+        window.openSwapModal = function (index) {
+            activeMealIndex = index;
+            document.getElementById('swap-modal').style.display = 'flex';
+            gsap.to('#modal-content', { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" });
+        }
+        window.closeSwapModal = function () {
+            gsap.to('#modal-content', {
+                scale: 0.9, opacity: 0, duration: 0.3, onComplete: () => {
+                    document.getElementById('swap-modal').style.display = 'none';
+                }
+            });
+        }
+        window.selectMeal = function (name, kcal, pro, img) {
+            const mealCards = document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.xl\\:grid-cols-3 > div');
+            const mealCard = mealCards[activeMealIndex];
+            if (mealCard) {
+                gsap.to(mealCard, {
+                    opacity: 0, scale: 0.95, duration: 0.3, onComplete: () => {
+                        const title = mealCard.querySelector('h3');
+                        const kcalSpan = mealCard.querySelector('.text-3xl.font-black');
+                        const proDiv = mealCard.querySelectorAll('.text-lg.font-bold')[0];
+                        const image = mealCard.querySelector('img');
+
+                        if (title) title.innerText = name;
+                        if (kcalSpan) kcalSpan.innerText = kcal.split(' ')[0];
+                        if (proDiv) proDiv.innerText = pro.split(' ')[0] + 'g';
+                        if (image) image.src = img;
+
+                        gsap.to(mealCard, { opacity: 1, scale: 1, duration: 0.5 });
+                    }
+                });
+            }
+            closeSwapModal();
+        }
+
+        // --- 5. Floating Background Animation ---
+        function initFloatingAssets() {
+            const assetsContainer = document.getElementById('bg-canvas-container');
+            const assetUrls = [
+                'chocolate_splash_isolated_1776721754707.png',
+                'rolled_oats_floating_1776721773006.png',
+                'blueberries_premium_1776721790831.png'
+            ];
+
+            for (let i = 0; i < 15; i++) {
+                const img = document.createElement('img');
+                img.src = assetUrls[i % assetUrls.length];
+                img.className = 'absolute w-32 md:w-48 opacity-20 mix-blend-screen floating-food';
+                img.style.left = `${Math.random() * 100}%`;
+                img.style.top = `${Math.random() * 200}%`;
+                assetsContainer.appendChild(img);
+
+                gsap.to(img, {
+                    x: "random(-100, 100)",
+                    y: "random(-100, 100)",
+                    rotation: "random(-360, 360)",
+                    duration: "random(15, 30)",
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+
+                gsap.to(img, {
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: "random(1, 4)",
+                    },
+                    y: "+=1200",
+                    rotation: "+=360",
+                    ease: "none"
+                });
+            }
+        }
+
+        // Global Reveals
+        window.addEventListener('DOMContentLoaded', () => {
+            initFloatingAssets();
+            document.querySelectorAll('.reveal-item').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 90%" },
+                    opacity: 0, y: 50, duration: 1, ease: "power4.out"
+                });
+            });
+        });
+    </script>
+    <!-- WhatsApp Support -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <div
+            class="absolute -top-12 right-0 bg-zinc-900 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">
+            Chat with us on WhatsApp
+        </div>
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20my%20nutrition%20plan" target="_blank"
+            class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <div
+                class="absolute -top-1 -right-1 w-5 h-5 bg-zinc-950 rounded-full flex items-center justify-center text-[8px] font-black border border-white/20">
+                1
+            </div>
+        </a>
+    </div>
+
+    <!-- AI Chatbot Support -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window"
+            class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <!-- Chat Header -->
+            <div class="bg-violet-600 p-6 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden">
+                        <img src="chatbot.png" class="w-full h-full object-cover" alt="AI">
+                    </div>
+                    <div>
+                        <div class="text-white font-headline font-bold text-xs uppercase tracking-widest">KINETIC AI
+                        </div>
+                        <div class="text-violet-200 text-[10px] font-medium flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/50 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Chat Body -->
+            <div id="chat-messages" class="flex-1 p-6 h-80 overflow-y-auto space-y-4 scroll-smooth">
+                <div
+                    class="bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm">
+                    Hi, I’m your AI nutrition coach. How can I help you today?
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="askAI('Optimize my diet')"
+                        class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Optimize
+                        Diet</button>
+                    <button onclick="askAI('Suggest meals')"
+                        class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Suggest
+                        Meals</button>
+                </div>
+            </div>
+            <!-- Chat Input -->
+            <div class="p-6 pt-0">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-2 flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Type a message..."
+                        class="bg-transparent border-none focus:ring-0 text-white text-sm flex-1 px-4">
+                    <button onclick="sendMessage()"
+                        class="w-10 h-10 rounded-xl bg-violet-600 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()"
+            class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const window = document.getElementById('ai-chat-window');
+            window.classList.toggle('active');
+        }
+
+        function askAI(msg) {
+            appendMessage('user', msg);
+            setTimeout(() => {
+                const response = getAIResponse(msg);
+                appendMessage('ai', response);
+            }, 800);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (msg) {
+                appendMessage('user', msg);
+                input.value = '';
+                setTimeout(() => {
+                    const response = getAIResponse(msg);
+                    appendMessage('ai', response);
+                }, 800);
+            }
+        }
+
+        function appendMessage(sender, msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'bg-violet-600 p-4 rounded-2xl rounded-tr-none ml-auto border border-violet-500 max-w-[85%] text-white text-sm';
+            } else {
+                div.className = 'bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm';
+            }
+            div.innerText = msg;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function getAIResponse(msg) {
+            const lowMsg = msg.toLowerCase();
+            if (lowMsg.includes('optimize') || lowMsg.includes('diet')) {
+                return "To optimize your diet, we need to analyze your current body fat %. Would you like me to calculate your macros based on a 'Lean Bulk' or 'Aggressive Cut' goal?";
+            }
+            if (lowMsg.includes('meal')) {
+                return "I recommend the Anabolic Beef Bowl for your current phase. It has 65g Protein and 110g Carbs. Need a vegetarian option?";
+            }
+            if (lowMsg.includes('human') || lowMsg.includes('help') || lowMsg.length > 50) {
+                return "This sounds like a complex query. For personalized human coaching, I recommend chatting with our team directly on WhatsApp. Click the green button on the right!";
+            }
+            return "Interesting! Let's focus on your protein intake first. Are you hitting at least 2g per kg of bodyweight?";
+        }
+    </script>
+</body>
+
+</html>

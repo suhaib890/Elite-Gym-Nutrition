@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rocket Loom | Elite Gym Nutrition</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#EF4444", "background-dark": "#0A0A0A" },
+                    fontFamily: { display: ["Bebas Neue", "cursive"], sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background: #0A0A0A; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .bg-text-large { font-size: 25vw; line-height: 0.8; opacity: 0.05; filter: blur(5px); pointer-events: none; white-space: nowrap; font-family: 'Bebas Neue'; }
+        .reveal-item { opacity: 0; transform: translateY(50px); }
+        ::-webkit-scrollbar { width: 0; }
+        .hero-content { pointer-events: none; }
+        .hero-content * { pointer-events: auto; }
+        canvas { outline: none; }
+
+        /* 3D Floating Background */
+        .float-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; }
+        .float-item {
+            position: absolute; pointer-events: none;
+            animation: floatY var(--dur) ease-in-out infinite, floatX var(--dur2) ease-in-out infinite, spinSlow var(--spin) linear infinite;
+            filter: blur(var(--blur)) drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+            opacity: var(--opa);
+            will-change: transform;
+        }
+        @keyframes floatY { 0%,100%{transform:translateY(0) scale(var(--sc))}50%{transform:translateY(var(--floatAmt)) scale(calc(var(--sc)*1.05))} }
+        @keyframes floatX { 0%,100%{transform:translateX(0)}25%{transform:translateX(15px)}75%{transform:translateX(-15px)} }
+        @keyframes spinSlow { 0%{rotate:0deg}100%{rotate:360deg} }
+
+        .glow-orb {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            filter: blur(80px); opacity: 0.04;
+            animation: orbPulse 8s ease-in-out infinite;
+        }
+        @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:0.04}50%{transform:scale(1.2);opacity:0.06} }
+
+        /* Support Systems Styles */
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .ai-chat-btn {
+            background: #7C3AED;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .chat-window {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background: #7C3AED;
+            border-radius: 50%;
+            animation: typing 1s infinite ease-in-out;
+        }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white font-sans">
+    <!-- 3D Floating Background Layer -->
+    <div class="float-bg" id="floatBg">
+        <!-- Glow orbs -->
+        <div class="glow-orb w-[500px] h-[500px] bg-red-500" style="top:-10%;left:-5%"></div>
+        <div class="glow-orb w-[400px] h-[400px] bg-violet-500" style="bottom:10%;right:-5%"></div>
+        <div class="glow-orb w-[350px] h-[350px] bg-amber-500" style="top:40%;left:50%"></div>
+
+        <!-- Floating food splashes -->
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&h=400&fit=crop" alt="" class="float-item w-48 rounded-full" style="--dur:8s;--dur2:12s;--spin:25s;--blur:1px;--opa:0.15;--sc:1;--floatAmt:-30px;top:8%;left:5%" />
+        <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=400&h=400&fit=crop" alt="" class="float-item w-40 rounded-full" style="--dur:10s;--dur2:14s;--spin:30s;--blur:2px;--opa:0.1;--sc:0.9;--floatAmt:-25px;top:25%;right:8%" />
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop" alt="" class="float-item w-44 rounded-full" style="--dur:12s;--dur2:9s;--spin:35s;--blur:1.5px;--opa:0.12;--sc:1.1;--floatAmt:-35px;top:55%;left:3%" />
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop" alt="" class="float-item w-36 rounded-full" style="--dur:9s;--dur2:11s;--spin:28s;--blur:3px;--opa:0.08;--sc:0.8;--floatAmt:-20px;top:70%;right:12%" />
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" alt="" class="float-item w-56 rounded-full" style="--dur:11s;--dur2:15s;--spin:40s;--blur:2px;--opa:0.1;--sc:1;--floatAmt:-28px;top:40%;left:80%" />
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=400&fit=crop" alt="" class="float-item w-32 rounded-full" style="--dur:7s;--dur2:10s;--spin:22s;--blur:4px;--opa:0.06;--sc:0.7;--floatAmt:-15px;top:15%;left:55%" />
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=400&fit=crop" alt="" class="float-item w-40 rounded-full" style="--dur:13s;--dur2:8s;--spin:45s;--blur:1px;--opa:0.13;--sc:1.05;--floatAmt:-32px;bottom:15%;left:25%" />
+
+        <!-- Abstract blob shapes -->
+        <div class="float-item w-28 h-28 rounded-full bg-gradient-to-br from-red-500/20 to-transparent" style="--dur:10s;--dur2:13s;--spin:20s;--blur:0px;--opa:0.2;--sc:1;--floatAmt:-25px;top:5%;left:40%"></div>
+        <div class="float-item w-20 h-20 rounded-full bg-gradient-to-br from-amber-400/15 to-transparent" style="--dur:8s;--dur2:11s;--spin:18s;--blur:0px;--opa:0.18;--sc:1;--floatAmt:-18px;top:60%;left:65%"></div>
+        <div class="float-item w-24 h-24 rounded-full bg-gradient-to-br from-violet-500/15 to-transparent" style="--dur:14s;--dur2:9s;--spin:32s;--blur:0px;--opa:0.15;--sc:1;--floatAmt:-22px;bottom:25%;right:30%"></div>
+        <div class="float-item w-16 h-16 rounded-full bg-gradient-to-br from-green-400/10 to-transparent" style="--dur:9s;--dur2:12s;--spin:15s;--blur:0px;--opa:0.2;--sc:1;--floatAmt:-15px;top:35%;left:15%"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 transition-all duration-300 bg-white/[0.05] backdrop-blur-2xl border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex-shrink-0 w-32 hidden md:block"></div>
+            
+            <nav class="hidden md:flex items-center justify-center flex-1">
+                <div class="glass px-4 py-2 rounded-full flex items-center gap-8 border border-white/10 shadow-2xl">
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/90" href="Gym.html">Home</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="bulk1.html">Protocol</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="Bulkmeal.html">Meals</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="supplements.html">Supps</a>
+                </div>
+            </nav>
+
+            <div class="flex-shrink-0 w-32 hidden md:flex justify-end">
+                <a href="Bulkmeal.html" class="bg-primary hover:bg-red-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105 inline-flex items-center">
+                    JOIN CLUB
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Page 3D Immersive Hero -->
+    <section id="home" class="relative h-[400vh] w-full">
+        <div class="sticky top-0 h-screen w-full overflow-hidden bg-background-dark" id="hero-canvas-wrapper">
+            <!-- Background Text -->
+            <div class="absolute inset-0 flex items-center justify-center z-0">
+                <h1 id="bg-text" class="bg-text-large text-white uppercase select-none">STRAWBERRY</h1>
+            </div>
+
+            <!-- Three.js Canvas Container -->
+            <div id="hero-3d-container" class="absolute inset-0 z-10"></div>
+
+            <!-- Content Overlay -->
+            <div class="container mx-auto px-6 h-full flex items-center relative z-20 hero-content">
+                <div class="max-w-2xl space-y-8" id="hero-text-content">
+                    <div id="product-tag" class="inline-block px-4 py-1 rounded-full border border-primary text-primary text-sm font-bold uppercase tracking-widest">Performance Series</div>
+                    <h2 id="product-title" class="text-7xl md:text-9xl font-display leading-none">STRAWBERRY<br /><span class="text-primary">ISOLATE</span></h2>
+                    <p id="product-desc" class="text-slate-400 text-lg md:text-xl max-w-md">Ignite your recovery with the pure power of strawberries. 25g of fast-absorbing protein for peak performance.</p>
+                    <div id="product-stats" class="flex gap-8">
+                        <div><div class="text-3xl font-display text-white">25G</div><div class="text-xs uppercase text-slate-500">Protein</div></div>
+                        <div><div class="text-3xl font-display text-white">120</div><div class="text-xs uppercase text-slate-500">Calories</div></div>
+                        <div><div class="text-3xl font-display text-white">0G</div><div class="text-xs uppercase text-slate-500">Sugar</div></div>
+                    </div>
+                    <div class="flex items-center gap-6 pt-4">
+                        <a href="supplements.html" class="bg-primary hover:bg-red-500 text-white px-10 py-5 rounded-full font-bold transition-all transform hover:scale-105 flex items-center gap-2">
+                            ADD TO CART <span class="material-icons-round">shopping_cart</span>
+                        </a>
+                        <div class="text-4xl font-display tracking-wider" id="product-price">₹4,199</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 z-30">
+                <span class="text-[10px] uppercase tracking-[0.3em]">Scroll to Explore</span>
+                <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavor of the Month Showcase -->
+    <section class="py-32 relative overflow-hidden z-40 bg-zinc-950/50 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-item relative group">
+                    <div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=900&h=1200&fit=crop" alt="Oreo Dream" class="rounded-[40px] shadow-2xl relative z-10 w-full object-cover aspect-[3/4] max-h-[600px] border border-white/5 grayscale-[30%] group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute -bottom-10 -right-10 glass p-8 rounded-2xl border border-white/10 z-20 hidden md:block">
+                        <div class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-2">LIMITED EDITION</div>
+                        <div class="text-4xl font-black font-headline italic tracking-tighter text-primary">OREO DREAM</div>
+                    </div>
+                </div>
+                <div class="reveal-item">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Seasonal Drop</span>
+                    </div>
+                    <h2 class="font-headline text-6xl md:text-7xl font-black italic tracking-tighter leading-[0.9] uppercase mb-8">
+                        THE FINEST <br><span class="text-primary">OREO FUSION</span>
+                    </h2>
+                    <p class="text-zinc-400 text-xl font-light leading-relaxed mb-12 max-w-lg">
+                        Indulge in the perfect synergy of performance and taste. Our <span class="text-white font-bold italic">Oreo Dream</span> protein blend combines 25g of high-quality whey with real cookie crumbles. Zero guilt, maximum recovery.
+                    </p>
+                    <div class="flex items-center gap-8">
+                        <a href="supplements.html" class="bg-primary text-white px-12 py-5 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-all shadow-[0_20px_40px_rgba(255,49,49,0.2)] inline-flex items-center">
+                            ORDER NOW - ₹4,599
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-background-dark relative z-40" id="goals">
+        <div class="container mx-auto px-6 text-center mb-16 reveal-item">
+            <h2 class="text-5xl md:text-7xl font-display">CHOOSE YOUR <span class="text-primary">GOAL</span></h2>
+            <p class="text-slate-400 mt-4 uppercase tracking-widest text-sm">Select your path to peak performance</p>
+        </div>
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a href="weight-loss.html" class="goal-card reveal-item group relative bg-white/5 rounded-[40px] p-8 h-[500px] flex flex-col justify-end overflow-hidden border border-white/10 hover:border-green-500/50 transition-all">
+                <div id="canvas-weight-loss" class="absolute inset-0 z-0"></div>
+                <div class="relative z-10">
+                    <span class="text-green-500 font-bold tracking-widest text-sm uppercase block mb-2">Lean & Mean</span>
+                    <h3 class="text-4xl font-display mb-4">WEIGHT LOSS</h3>
+                    <p class="text-slate-400 text-sm mb-6">Shred fat while maintaining muscle mass.</p>
+                </div>
+            </a>
+            <a href="muscle-build.html" class="goal-card reveal-item group relative bg-white/5 rounded-[40px] p-8 h-[500px] flex flex-col justify-end overflow-hidden border border-white/10 hover:border-blue-500/50 transition-all">
+                <div id="canvas-muscle-build" class="absolute inset-0 z-0"></div>
+                <div class="relative z-10">
+                    <span class="text-blue-500 font-bold tracking-widest text-sm uppercase block mb-2">Strong & Defined</span>
+                    <h3 class="text-4xl font-display mb-4">MUSCLE BUILD</h3>
+                    <p class="text-slate-400 text-sm mb-6">Balanced macros to fuel hypertrophy.</p>
+                </div>
+            </a>
+            <a href="weight-gain.html" class="goal-card reveal-item group relative bg-white/5 rounded-[40px] p-8 h-[500px] flex flex-col justify-end overflow-hidden border border-white/10 hover:border-red-500/50 transition-all">
+                <div id="canvas-weight-gain" class="absolute inset-0 z-0"></div>
+                <div class="relative z-10">
+                    <span class="text-red-500 font-bold tracking-widest text-sm uppercase block mb-2">Heavy & Powerful</span>
+                    <h3 class="text-4xl font-display mb-4">WEIGHT GAIN</h3>
+                    <p class="text-slate-400 text-sm mb-6">Surplus calories for maximum bulk.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══ HOME MID SECTION: Nutrition Showcase ═══ -->
+
+    <!-- 🍽 Meal Prep Showcase -->
+    <section class="py-28 bg-background-dark relative z-40 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(239,68,68,0.04),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="flex-1 reveal-item">
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 block mb-3">🍽 Precision Meal Prep</span>
+                    <h2 class="text-5xl md:text-6xl font-display leading-none mb-6">FUEL YOUR <span class="text-primary">AMBITION</span></h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-lg leading-relaxed">Every meal is macro-balanced, chef-crafted, and designed for athletes who take nutrition as seriously as training. Fresh ingredients, zero compromises.</p>
+                    <div class="flex gap-8 mb-10">
+                        <div class="text-center"><div class="text-3xl font-display text-primary">50+</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Meal Options</div></div>
+                        <div class="text-center"><div class="text-3xl font-display text-white">100%</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Fresh & Natural</div></div>
+                        <div class="text-center"><div class="text-3xl font-display text-white">24h</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Delivery</div></div>
+                    </div>
+                    <a href="Bulkmeal.html" class="inline-flex items-center gap-2 bg-primary hover:bg-red-500 text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:shadow-[0_15px_40px_rgba(239,68,68,0.3)] hover:-translate-y-1">
+                        Explore Meals <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="flex-1 reveal-item">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-3xl overflow-hidden border border-white/10 hover:-translate-y-2 transition-all duration-500 group row-span-2">
+                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&h=800&fit=crop" alt="Meal Prep" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        </div>
+                        <div class="rounded-3xl overflow-hidden border border-white/10 hover:-translate-y-2 transition-all duration-500 group">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=300&fit=crop" alt="Healthy Food" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        </div>
+                        <div class="rounded-3xl overflow-hidden border border-white/10 hover:-translate-y-2 transition-all duration-500 group">
+                            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=400&h=300&fit=crop" alt="Fitness Nutrition" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💪 Performance Stats Band -->
+    <section class="py-16 bg-background-dark border-y border-white/5 relative z-40">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal-item">
+                    <div class="text-5xl font-display text-primary mb-2">50K+</div>
+                    <div class="text-slate-500 text-xs font-bold uppercase tracking-widest">Athletes Served</div>
+                </div>
+                <div class="reveal-item">
+                    <div class="text-5xl font-display text-white mb-2">200+</div>
+                    <div class="text-slate-500 text-xs font-bold uppercase tracking-widest">Meal Recipes</div>
+                </div>
+                <div class="reveal-item">
+                    <div class="text-5xl font-display text-white mb-2">98%</div>
+                    <div class="text-slate-500 text-xs font-bold uppercase tracking-widest">Satisfaction</div>
+                </div>
+                <div class="reveal-item">
+                    <div class="text-5xl font-display text-primary mb-2">4.9★</div>
+                    <div class="text-slate-500 text-xs font-bold uppercase tracking-widest">User Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🥗 Nutrition Philosophy -->
+    <section class="py-28 bg-background-dark relative z-40 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(34,197,94,0.04),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-16">
+                <div class="flex-1 reveal-item">
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">🥗 Clean Nutrition</span>
+                    <h2 class="text-5xl md:text-6xl font-display leading-none mb-6">EAT CLEAN. <span class="text-green-400">TRAIN HARD.</span></h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-lg leading-relaxed">Our nutritionists handpick every ingredient. No fillers, no preservatives — just pure, whole-food nutrition engineered for peak human performance.</p>
+                    <div class="flex flex-wrap gap-3 mb-10">
+                        <div class="bg-white/5 px-5 py-2.5 rounded-full border border-white/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ Whole Food Based</div>
+                        <div class="bg-white/5 px-5 py-2.5 rounded-full border border-white/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ No Artificial Colors</div>
+                        <div class="bg-white/5 px-5 py-2.5 rounded-full border border-white/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ Lab Verified</div>
+                        <div class="bg-white/5 px-5 py-2.5 rounded-full border border-white/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ GMP Certified</div>
+                    </div>
+                    <a href="supplements.html" class="inline-flex items-center gap-2 border border-green-500/30 hover:bg-green-500 hover:text-black text-green-400 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:-translate-y-1">
+                        View Supplements <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="flex-1 reveal-item">
+                    <div class="relative">
+                        <div class="rounded-[40px] overflow-hidden border border-white/10 hover:-translate-y-2 transition-all duration-500 group">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&h=500&fit=crop" alt="Clean Nutrition" class="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl">
+                            <div class="text-3xl font-display text-green-400 mb-1">Zero</div>
+                            <div class="text-[10px] uppercase text-slate-400 tracking-widest">Artificial Additives</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏋️ Athlete Fuel -->
+    <section class="py-28 bg-background-dark relative z-40 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(239,68,68,0.03),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-item">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 block mb-3">🏋️ Built For Athletes</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">NUTRITION THAT <span class="text-primary">PERFORMS</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-2xl mx-auto">From pre-workout fuel to post-recovery meals — every product is designed around your training schedule.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative bg-white/5 rounded-[32px] overflow-hidden border border-white/10 hover:border-primary/30 transition-all hover:-translate-y-3 duration-500 reveal-item">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&h=400&fit=crop" alt="Strength" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    </div>
+                    <div class="p-8">
+                        <span class="text-primary text-xs font-black uppercase tracking-widest">Pre-Workout</span>
+                        <h3 class="text-2xl font-display mt-2 mb-3">ENERGY BOOST</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Complex carbs and natural sugars for explosive training sessions. Fuel that lasts through every rep.</p>
+                    </div>
+                </div>
+                <div class="group relative bg-white/5 rounded-[32px] overflow-hidden border border-white/10 hover:border-blue-500/30 transition-all hover:-translate-y-3 duration-500 reveal-item">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=400&fit=crop" alt="Recovery" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    </div>
+                    <div class="p-8">
+                        <span class="text-blue-400 text-xs font-black uppercase tracking-widest">Post-Workout</span>
+                        <h3 class="text-2xl font-display mt-2 mb-3">RECOVERY FUEL</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">High-protein meals with optimal amino acid profiles to maximize muscle repair and growth.</p>
+                    </div>
+                </div>
+                <div class="group relative bg-white/5 rounded-[32px] overflow-hidden border border-white/10 hover:border-green-500/30 transition-all hover:-translate-y-3 duration-500 reveal-item">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=400&fit=crop" alt="Balance" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    </div>
+                    <div class="p-8">
+                        <span class="text-green-400 text-xs font-black uppercase tracking-widest">Daily Balance</span>
+                        <h3 class="text-2xl font-display mt-2 mb-3">CLEAN EATING</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Macro-balanced daily meals to keep your metabolism firing and your energy levels consistent.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🧃 Fresh Ingredients Gallery -->
+    <section class="py-20 bg-background-dark relative z-40 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-item">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 block mb-3">🧃 Farm to Table</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">FRESH. REAL. <span class="text-primary">POWERFUL.</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Every ingredient sourced for quality, purity, and performance.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden border border-white/10 group reveal-item hover:-translate-y-1 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&h=600&fit=crop" alt="Fresh ingredients" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-white/10 group reveal-item hover:-translate-y-1 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop" alt="Salmon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="md:col-span-2 rounded-3xl overflow-hidden border border-white/10 group reveal-item hover:-translate-y-1 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&h=300&fit=crop" alt="Breakfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-white/10 group reveal-item hover:-translate-y-1 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Grilled" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div class="md:col-span-2 rounded-3xl overflow-hidden border border-white/10 group reveal-item hover:-translate-y-1 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=600&h=300&fit=crop" alt="Protein Shake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-background-dark border-y border-white/5 relative z-40" id="meal-showcase">
+        <div class="container mx-auto px-6 text-center mb-12 reveal-item">
+            <h2 class="text-4xl md:text-6xl font-display">PREMIUM <span class="text-primary">FUEL</span></h2>
+            <p class="text-slate-400 mt-4">Scientifically balanced meals for recovery.</p>
+            <div class="flex justify-center gap-4 mt-8">
+                <a href="Bulkmeal.html" class="bg-primary hover:bg-red-500 text-white px-8 py-3 rounded-full font-bold transition-all">Bulk Mode</a>
+                <a href="bulk1.html" class="border border-white/20 hover:bg-white/5 text-white px-8 py-3 rounded-full font-bold transition-all">Bio Protocol</a>
+            </div>
+        </div>
+        <div id="meal-canvas-container" class="w-full h-[500px] relative">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none"><div class="w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div></div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="relative z-40 overflow-hidden" style="background: linear-gradient(180deg, #0A0A0A 0%, #111113 30%, #f8fafc 100%);">
+        <!-- Decorative top border glow -->
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <!-- Upper Section: Dark Zone -->
+        <div class="pt-24 pb-20">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-12">
+                    <!-- Brand Column -->
+                    <div class="md:col-span-4 space-y-6">
+                        <a href="Gym.html" class="inline-block group">
+                            <img src="logo.png" alt="Rocket Loom" class="h-14 w-auto transition-all duration-500 group-hover:drop-shadow-[0_0_20px_rgba(239,68,68,0.4)] group-hover:scale-105" />
+                        </a>
+                        <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
+                            Precision-engineered nutrition for the elite athlete. Fueling champions since 2024.
+                        </p>
+                        <!-- Social Links -->
+                        <div class="flex items-center gap-3 pt-2">
+                            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white hover:border-primary hover:shadow-[0_8px_25px_rgba(239,68,68,0.3)] hover:-translate-y-1 transition-all duration-300">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 hover:text-white hover:border-transparent hover:shadow-[0_8px_25px_rgba(168,85,247,0.3)] hover:-translate-y-1 transition-all duration-300">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-[0_8px_25px_rgba(220,38,38,0.3)] hover:-translate-y-1 transition-all duration-300">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Columns -->
+                    <div class="md:col-span-2">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.25em] text-white mb-6">Navigate</h4>
+                        <ul class="space-y-3">
+                            <li><a href="Gym.html" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Home</a></li>
+                            <li><a href="bulk1.html" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Protocol</a></li>
+                            <li><a href="Bulkmeal.html" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Meals</a></li>
+                            <li><a href="supplements.html" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Supplements</a></li>
+                            <li><a href="muscle-build.html" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Muscle Build</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.25em] text-white mb-6">Support</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FAQ</a></li>
+                            <li><a href="#" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Shipping</a></li>
+                            <li><a href="#" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Returns</a></li>
+                            <li><a href="#" class="text-slate-400 text-sm hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="md:col-span-4">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.25em] text-white mb-6">Stay in the Loop</h4>
+                        <p class="text-slate-400 text-sm mb-5">Get exclusive drops, training tips & member-only deals.</p>
+                        <div class="flex gap-2">
+                            <input type="email" placeholder="your@email.com" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all" />
+                            <button class="bg-primary hover:bg-red-500 text-white px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all hover:shadow-[0_10px_30px_rgba(239,68,68,0.3)] hover:-translate-y-0.5 active:translate-y-0">
+                                JOIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Section: Light White Zone -->
+        <div class="relative" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);">
+            <!-- Floating separator -->
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-12 rounded-2xl bg-white shadow-[0_-10px_40px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center gap-6 px-8">
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Trusted by 50,000+ Athletes</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Free Shipping Over ₹4,999</span>
+                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">30-Day Guarantee</span>
+            </div>
+
+            <div class="container mx-auto px-6 pt-16 pb-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <!-- Copyright -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center shadow-sm">
+                            <img src="logo.png" alt="Logo" class="w-5 h-5 object-contain" />
+                        </div>
+                        <span class="text-slate-500 text-xs font-medium">© 2024 Rocket Loom Nutrition. All rights reserved.</span>
+                    </div>
+
+                    <!-- Legal Links -->
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="text-slate-400 text-xs font-medium hover:text-slate-700 transition-colors duration-300">Privacy Policy</a>
+                        <span class="w-px h-3 bg-slate-200"></span>
+                        <a href="#" class="text-slate-400 text-xs font-medium hover:text-slate-700 transition-colors duration-300">Terms of Service</a>
+                        <span class="w-px h-3 bg-slate-200"></span>
+                        <a href="#" class="text-slate-400 text-xs font-medium hover:text-slate-700 transition-colors duration-300">Cookie Preferences</a>
+                    </div>
+
+                    <!-- Built by -->
+                    <div class="text-slate-400 text-[10px] font-medium tracking-wider uppercase">
+                        Designed with <span class="text-red-400">♥</span> by Suhaib
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const productsData = [
+            { 
+                title: "STRAWBERRY<br /><span class='text-[#EF4444]'>ISOLATE</span>", 
+                desc: "Ignite your recovery with the pure power of strawberries. 25g of protein for peak performance.", 
+                price: "₹4,199", 
+                bg: "STRAWBERRY", 
+                color: "#EF4444", 
+                gradient: "radial-gradient(circle at 70% 50%, #450a0a 0%, #0a0a0a 100%)",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCLbSZKklrLQwXA5NqVlGPObMxa0m_vii4p4EQ05FGubLjE4__3fKS3KdQd11idM98p2W8qUU3jTNq6eRLjGXq9s9R1Ee9omGt9XI9_D9EMr0IAj4FZVYSb1qToJYX3gOQjfpOdESd8RHZ3qIJeIY0zMozEByVlZW1lqllxLGIY4sELE8EDjAcEvzv1xRC6LqIIHLnl8N0petH2q7Ligc4uKlt2GcmbJIyUNDXct-dZ81oy0tpuXyZrkKx8cUVFNPdn_pRuF-1jIg",
+                particles: 0xff4444
+            },
+            { 
+                title: "COCOA CRUSH<br /><span class='text-[#D97706]'>GAINER</span>", 
+                desc: "Massive growth fueled by velvet cocoa. Complex carbohydrates for ultimate energy.", 
+                price: "₹4,599", 
+                bg: "CHOCOLATE", 
+                color: "#D97706", 
+                gradient: "radial-gradient(circle at 70% 50%, #451a03 0%, #0a0a0a 100%)",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDDiHSFf2j-D-zNeTerRIUdECDxA4sFI4rgjSLcIv5TOx-F0WbJFx6cjmq549sAvHrsAhKak-aQ5OPWKSvwQB-ZGaf_M0lygg3j4R9ycmgc7x2wHvijLwbl5f25eVLnbk2fsCmban84ZNxbwvA1UmC0MY1I-KfoQdMk5y6KBn7DnbrewHK76fX_aw-6yeCFK8P61Dc0astPXlVJL9xzMgeAQ4EEwSQzIr0t5onY2BNooc9HkuMqFPEsdu-Wt31LI75N23ZT1zu0_Y8",
+                particles: 0xd97706
+            },
+            { 
+                title: "DARK BERRY<br /><span class='text-[#A855F7]'>RECOVERY</span>", 
+                desc: "Potent acai and blackberry blend. Antioxidant wealth for cellular health.", 
+                price: "₹3,399", 
+                bg: "DARK BERRY", 
+                color: "#A855F7", 
+                gradient: "radial-gradient(circle at 70% 50%, #2e1065 0%, #0a0a0a 100%)",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBW9VFCD0rZ14MRjMwmpG9P0FGN6tWuibLo260bHF2gSynHSzXV_5yV3ksZob2f2QiNcCx2WFJ62P0QhMY0Jx3SBKuAp8IxRnkyWHFKSZN1idqZWtZs9eZ7jBb3zrtu_iUDSxeo0EDNtT4byNJ_Hgh6ks0Beif1iPcf5mo-KA_1Gz9jL3W1hAPoeQyY2bMJqCZws0oEOajJZ6Z_nL_ArUHwQhmVnwB7LBGDlOnYaTnenKXgIorkCTLrxzFQOYh_JbHT3y-GFSzwX7M",
+                particles: 0xa855f7
+            }
+        ];
+
+        let scene, camera, renderer, mealGroup, pointLight, ambientLight;
+        let meals = [];
+        let currentIndex = 0;
+        let isChanging = false;
+        let mouseX = 0, mouseY = 0;
+
+        function initHero3D() {
+            const container = document.getElementById('hero-3d-container');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 12;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            ambientLight = new THREE.AmbientLight(0xffffff, 1);
+            scene.add(ambientLight);
+
+            pointLight = new THREE.PointLight(0xff4444, 15, 30);
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+
+            mealGroup = new THREE.Group();
+            scene.add(mealGroup);
+
+            const loader = new THREE.TextureLoader();
+            loader.setCrossOrigin('anonymous');
+
+            productsData.forEach((data, i) => {
+                const group = new THREE.Group();
+                
+                // Bowl Mesh (using a curved plane for better texture display)
+                const geometry = new THREE.SphereGeometry(3, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+                const material = new THREE.MeshStandardMaterial({ 
+                    map: loader.load(data.img),
+                    side: THREE.DoubleSide,
+                    roughness: 0.3,
+                    metalness: 0.2
+                });
+                const bowl = new THREE.Mesh(geometry, material);
+                bowl.rotation.x = Math.PI / 1.5;
+                group.add(bowl);
+
+                // Add floating particles around the meal
+                const particles = new THREE.Group();
+                for(let j=0; j<15; j++) {
+                    const p = new THREE.Mesh(
+                        new THREE.IcosahedronGeometry(Math.random() * 0.2, 0),
+                        new THREE.MeshStandardMaterial({ color: data.particles, transparent: true, opacity: 0.6 })
+                    );
+                    p.position.set((Math.random()-0.5)*10, (Math.random()-0.5)*10, (Math.random()-0.5)*10);
+                    p.userData.speed = Math.random() * 0.02;
+                    particles.add(p);
+                }
+                group.add(particles);
+
+                group.position.z = i === 0 ? 0 : -20;
+                group.scale.set(i === 0 ? 1 : 0.1, i === 0 ? 1 : 0.1, i === 0 ? 1 : 0.1);
+                group.visible = i === 0;
+                
+                mealGroup.add(group);
+                meals.push(group);
+            });
+
+            animateHero();
+            setupHeroGSAP();
+        }
+
+        function switchMeal(nextIndex) {
+            if (isChanging || nextIndex === currentIndex) return;
+            isChanging = true;
+
+            const nextMeal = meals[nextIndex];
+            const currentMeal = meals[currentIndex];
+            const nextData = productsData[nextIndex];
+
+            // Update UI with smooth fade
+            gsap.to(['#product-title', '#product-desc', '#product-stats', '#product-price', '#bg-text'], {
+                opacity: 0,
+                y: 20,
+                duration: 0.5,
+                onComplete: () => {
+                    document.getElementById('product-title').innerHTML = nextData.title;
+                    document.getElementById('product-desc').innerText = nextData.desc;
+                    document.getElementById('product-price').innerText = nextData.price;
+                    document.getElementById('bg-text').innerText = nextData.bg;
+                    document.getElementById('hero-canvas-wrapper').style.background = nextData.gradient;
+                    pointLight.color.set(nextData.particles);
+
+                    gsap.to(['#product-title', '#product-desc', '#product-stats', '#product-price', '#bg-text'], {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: "power2.out"
+                    });
+                }
+            });
+
+            // 3D Transition
+            const tl = gsap.timeline({ onComplete: () => { isChanging = false; currentIndex = nextIndex; } });
+
+            // Scale out current
+            tl.to(currentMeal.scale, { x: 0.1, y: 0.1, z: 0.1, duration: 1, ease: "power2.inOut" }, 0);
+            tl.to(currentMeal.position, { z: -20, duration: 1, ease: "power2.inOut" }, 0);
+            tl.to(currentMeal.rotation, { y: Math.PI, duration: 1 }, 0);
+            tl.set(currentMeal, { visible: false }, 1);
+
+            // Scale in next
+            tl.set(nextMeal, { visible: true }, 0.5);
+            tl.fromTo(nextMeal.position, { z: 20 }, { z: 0, duration: 1, ease: "power2.out" }, 0.5);
+            tl.fromTo(nextMeal.scale, { x: 0.1, y: 0.1, z: 0.1 }, { x: 1, y: 1, z: 1, duration: 1, ease: "back.out(1.7)" }, 0.5);
+            tl.fromTo(nextMeal.rotation, { y: -Math.PI }, { y: 0, duration: 1 }, 0.5);
+        }
+
+        function setupHeroGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Background Bottles Animation
+            const bgBottles = [];
+            const bottleColors = [0xff4444, 0x22c55e, 0x3b82f6];
+            
+            for(let i=0; i<10; i++) {
+                const bGroup = new THREE.Group();
+                const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 2, 32), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 }));
+                const bLabel = new THREE.Mesh(new THREE.CylinderGeometry(0.81, 0.81, 1, 32, 1, true), new THREE.MeshStandardMaterial({ color: bottleColors[i%3], emissive: bottleColors[i%3], emissiveIntensity: 0.3 }));
+                const bLid = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.8, 0.4, 32), new THREE.MeshStandardMaterial({ color: 0x000000 }));
+                bLid.position.y = 1.2;
+                bGroup.add(bBody, bLabel, bLid);
+                
+                bGroup.userData = {
+                    xOff: (Math.random()-0.5) * 20,
+                    yBase: 15 - (i * 5),
+                    zPos: -10 - (Math.random() * 15),
+                    rotSpd: (Math.random()-0.5) * 0.02,
+                    scrollSpd: 0.5 + Math.random() * 2
+                };
+                bGroup.position.set(bGroup.userData.xOff, bGroup.userData.yBase, bGroup.userData.zPos);
+                bGroup.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+                scene.add(bGroup);
+                bgBottles.push(bGroup);
+            }
+
+            // Continuous Scroll Control for Hero and Background
+            ScrollTrigger.create({
+                trigger: "#home",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true,
+                onUpdate: (self) => {
+                    const prog = self.progress;
+                    const scrollY = window.scrollY;
+                    
+                    // Main Hero Switching
+                    const targetIdx = Math.min(Math.floor(prog * productsData.length), productsData.length - 1);
+                    if (targetIdx !== currentIndex && !isChanging) {
+                        switchMeal(targetIdx);
+                    }
+
+                    // Background Bottles Scroll Logic
+                    bgBottles.forEach(b => {
+                        const data = b.userData;
+                        b.position.y = data.yBase - (scrollY * 0.02 * data.scrollSpd);
+                        b.rotation.y += 0.01;
+                        b.rotation.x += 0.005;
+                        
+                        // Scale for depth
+                        const s = 0.4 + Math.sin(prog * Math.PI) * 0.1;
+                        b.scale.set(s, s, s);
+
+                        // Recycle
+                        if (b.position.y < -30) {
+                            data.yBase += 50;
+                        } else if (b.position.y > 30) {
+                            data.yBase -= 50;
+                        }
+                    });
+                }
+            });
+
+            // Interaction: Mouse Tilt
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            initFloatingAssets();
+        }
+
+        // --- Premium Floating Background Assets ---
+        function initFloatingAssets() {
+            const assetsContainer = document.createElement('div');
+            assetsContainer.id = 'floating-assets-container';
+            assetsContainer.className = 'fixed inset-0 pointer-events-none z-[-1] overflow-hidden';
+            document.body.appendChild(assetsContainer);
+
+            const assetUrls = [
+                'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=600&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=600&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600&h=600&fit=crop'
+            ];
+
+            // Create 12 floating elements starting from mid-page
+            for (let i = 0; i < 12; i++) {
+                const img = document.createElement('img');
+                img.src = assetUrls[i % assetUrls.length];
+                img.className = 'absolute w-32 md:w-48 opacity-40 mix-blend-screen blur-[1px] hover:blur-0 transition-all duration-700';
+                
+                // Random starting positions from middle to bottom
+                const x = Math.random() * 100;
+                const y = 50 + Math.random() * 150; // Start from 50% height down to 200%
+                
+                img.style.left = `${x}%`;
+                img.style.top = `${y}%`;
+                img.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random()})`;
+                
+                assetsContainer.appendChild(img);
+
+                // 1. Circular Floating Animation
+                gsap.to(img, {
+                    x: "random(-50, 50)",
+                    y: "random(-50, 50)",
+                    rotation: "random(-360, 360)",
+                    duration: "random(10, 20)",
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+
+                // 2. Scroll Parallax Downward
+                gsap.to(img, {
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: "random(1, 3)", // Different speeds for depth
+                    },
+                    y: "+=800", // Move down as you scroll
+                    rotation: "+=180",
+                    scale: "+=0.2",
+                    ease: "none"
+                });
+            }
+        }
+
+        function animateHero() {
+            requestAnimationFrame(animateHero);
+            const time = Date.now() * 0.001;
+
+            meals.forEach((m, i) => {
+                if (m.visible) {
+                    m.rotation.y += 0.005;
+                    m.position.y = Math.sin(time) * 0.2;
+                    
+                    // Particles motion
+                    m.children[1].children.forEach(p => {
+                        p.position.y += Math.sin(time + p.position.x) * 0.01;
+                        p.rotation.x += p.userData.speed;
+                    });
+                }
+            });
+
+            // Smooth Mouse Tilt
+            mealGroup.rotation.y += (mouseX * 0.2 - mealGroup.rotation.y) * 0.05;
+            mealGroup.rotation.x += (-mouseY * 0.2 - mealGroup.rotation.x) * 0.05;
+
+            renderer.render(scene, camera);
+        }
+
+        // Global Scroll Reveal System
+        function initScrollReveal() {
+            document.querySelectorAll('.reveal-item').forEach(item => {
+                gsap.fromTo(item, 
+                    { opacity: 0, y: 100, scale: 0.8 },
+                    { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: item, start: "top 90%", end: "top 20%", scrub: 1 } }
+                );
+            });
+        }
+
+        // 3D Goal Cards
+        function initGoalCards() {
+            const configs = [{ id: 'canvas-weight-loss', color: 0x22c55e }, { id: 'canvas-muscle-build', color: 0x3b82f6 }, { id: 'canvas-weight-gain', color: 0xef4444 }];
+            configs.forEach(c => {
+                const container = document.getElementById(c.id);
+                if (!container) return;
+                const sc = new THREE.Scene();
+                const cam = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+                cam.position.z = 8;
+                const rend = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                rend.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(rend.domElement);
+                const g = new THREE.Group();
+                sc.add(g, new THREE.AmbientLight(0xffffff, 0.5), new THREE.PointLight(c.color, 3, 10));
+                for(let i=0; i<6; i++) {
+                    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8, 0), new THREE.MeshStandardMaterial({ color: c.color, transparent: true, opacity: 0.3 }));
+                    m.position.set((Math.random()-0.5)*8, (Math.random()-0.5)*8, (Math.random()-0.5)*4);
+                    g.add(m);
+                }
+                function l() { requestAnimationFrame(l); g.rotation.y += 0.01; rend.render(sc, cam); }
+                l();
+            });
+        }
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initHero3D();
+            initGoalCards();
+            initScrollReveal();
+            
+            // Re-init secondary meal orbit for showcase section
+            const mealShowcaseContainer = document.getElementById('meal-canvas-container');
+            if (mealShowcaseContainer) {
+                // Simplified secondary orbit
+                const sc = new THREE.Scene();
+                const cam = new THREE.PerspectiveCamera(35, mealShowcaseContainer.clientWidth / mealShowcaseContainer.clientHeight, 0.1, 100);
+                cam.position.z = 10;
+                const rend = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                rend.setSize(mealShowcaseContainer.clientWidth, mealShowcaseContainer.clientHeight);
+                mealShowcaseContainer.appendChild(rend.domElement);
+                const g = new THREE.Group();
+                sc.add(g, new THREE.AmbientLight(0xffffff, 0.8));
+                for(let i=0; i<5; i++) {
+                    const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.1, 32), new THREE.MeshStandardMaterial({ color: 0x333333 }));
+                    const angle = (i / 5) * Math.PI * 2;
+                    m.position.set(Math.sin(angle) * 4, 0, Math.cos(angle) * 4);
+                    m.rotation.x = Math.PI/2;
+                    g.add(m);
+                }
+                function loop() { requestAnimationFrame(loop); g.rotation.y += 0.005; rend.render(sc, cam); }
+                loop();
+            }
+        });
+    </script>
+    <!-- WhatsApp Support -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <div class="absolute -top-12 right-0 bg-zinc-900 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">
+            Chat with us on WhatsApp
+        </div>
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20my%20nutrition%20plan" target="_blank" 
+           class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <div class="absolute -top-1 -right-1 w-5 h-5 bg-zinc-950 rounded-full flex items-center justify-center text-[8px] font-black border border-white/20">
+                1
+            </div>
+        </a>
+    </div>
+    <!-- AI Chatbot Support -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window" class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <!-- Chat Header -->
+            <div class="bg-violet-600 p-6 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden">
+                        <img src="chatbot.png" class="w-full h-full object-cover" alt="AI">
+                    </div>
+                    <div>
+                        <div class="text-white font-headline font-bold text-xs uppercase tracking-widest">KINETIC AI</div>
+                        <div class="text-violet-200 text-[10px] font-medium flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/50 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Chat Body -->
+            <div id="chat-messages" class="flex-1 p-6 h-80 overflow-y-auto space-y-4 scroll-smooth">
+                <div class="bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm">
+                    Hi, I’m your AI nutrition coach. How can I help you today?
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="askAI('Optimize my diet')" class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Optimize Diet</button>
+                    <button onclick="askAI('Suggest meals')" class="px-4 py-2 rounded-full border border-white/10 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:border-violet-500 hover:text-white transition-all">Suggest Meals</button>
+                </div>
+            </div>
+            <!-- Chat Input -->
+            <div class="p-6 pt-0">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-2 flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Type a message..." class="bg-transparent border-none focus:ring-0 text-white text-sm flex-1 px-4">
+                    <button onclick="sendMessage()" class="w-10 h-10 rounded-xl bg-violet-600 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50 shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const window = document.getElementById('ai-chat-window');
+            window.classList.toggle('active');
+        }
+
+        function askAI(msg) {
+            appendMessage('user', msg);
+            // Simulate AI response
+            setTimeout(() => {
+                const response = getAIResponse(msg);
+                appendMessage('ai', response);
+            }, 800);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (msg) {
+                appendMessage('user', msg);
+                input.value = '';
+                setTimeout(() => {
+                    const response = getAIResponse(msg);
+                    appendMessage('ai', response);
+                }, 800);
+            }
+        }
+
+        function appendMessage(sender, msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'bg-violet-600 p-4 rounded-2xl rounded-tr-none ml-auto border border-violet-500 max-w-[85%] text-white text-sm';
+            } else {
+                div.className = 'bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[85%] text-zinc-300 text-sm';
+            }
+            div.innerText = msg;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function getAIResponse(msg) {
+            const lowMsg = msg.toLowerCase();
+            if (lowMsg.includes('optimize') || lowMsg.includes('diet')) {
+                return "To optimize your diet, we need to analyze your current body fat %. Would you like me to calculate your macros based on a 'Lean Bulk' or 'Aggressive Cut' goal?";
+            }
+            if (lowMsg.includes('meal')) {
+                return "I recommend the Anabolic Beef Bowl for your current phase. It has 65g Protein and 110g Carbs. Need a vegetarian option?";
+            }
+            if (lowMsg.includes('human') || lowMsg.includes('help') || lowMsg.length > 50) {
+                return "This sounds like a complex query. For personalized human coaching, I recommend chatting with our team directly on WhatsApp. Click the green button on the right!";
+            }
+            return "Interesting! Let's focus on your protein intake first. Are you hitting at least 2g per kg of bodyweight?";
+        }
+        // 3D Floating Background Parallax
+        (function() {
+            const floatBg = document.getElementById('floatBg');
+            if (!floatBg) return;
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        const scrollY = window.scrollY;
+                        floatBg.style.transform = `translateY(${scrollY * 0.15}px)`;
+                        // Fade out as user scrolls deep
+                        const opa = Math.max(0, 1 - scrollY / 3000);
+                        floatBg.style.opacity = opa;
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

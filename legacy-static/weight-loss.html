@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Weight Loss | KINETIC Nutrition</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { accent: "#22c55e", "background-dark": "#060808" },
+                    fontFamily: { display: ["Bebas Neue", "cursive"], sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background: #060808; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+        ::-webkit-scrollbar { width: 0; }
+
+        /* Floating Card */
+        .float-card {
+            transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease;
+            animation: levitate 6s ease-in-out infinite;
+        }
+        .float-card:nth-child(2n) { animation-delay: -2s; }
+        .float-card:nth-child(3n) { animation-delay: -4s; }
+        @keyframes levitate {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .float-card:hover {
+            transform: translateY(-20px) scale(1.03) !important;
+            box-shadow: 0 30px 60px rgba(34,197,94,0.15), 0 0 40px rgba(34,197,94,0.08);
+        }
+
+        /* Floating shapes */
+        .bg-shape {
+            position: fixed; border-radius: 50%; pointer-events: none; opacity: 0.04;
+            filter: blur(60px); z-index: 0;
+        }
+
+        /* Glow */
+        .glow-green { box-shadow: 0 0 30px rgba(34,197,94,0.2); }
+
+        /* Support */
+        .whatsapp-btn { background: #25D366; box-shadow: 0 0 20px rgba(37,211,102,0.4); animation: pulse-g 2s infinite; }
+        @keyframes pulse-g { 0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
+        .ai-chat-btn { background: #7C3AED; box-shadow: 0 0 20px rgba(124,58,237,0.4); }
+        .chat-window { background: rgba(9,9,11,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); transform: translateY(20px); opacity: 0; pointer-events: none; transition: all 0.5s cubic-bezier(0.19,1,0.22,1); z-index: 101; }
+        .chat-window.active { transform: translateY(0); opacity: 1; pointer-events: all; }
+
+        .reveal { opacity: 0; transform: translateY(40px); }
+    </style>
+</head>
+<body>
+    <!-- Background shapes -->
+    <div class="bg-shape w-[500px] h-[500px] bg-green-500 top-[-10%] left-[-10%]"></div>
+    <div class="bg-shape w-[400px] h-[400px] bg-emerald-400 bottom-[20%] right-[-5%]"></div>
+    <div class="bg-shape w-[300px] h-[300px] bg-teal-500 top-[50%] left-[30%]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 bg-white/[0.05] backdrop-blur-2xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="Gym.html" class="flex items-center gap-2 text-white/50 hover:text-white transition-colors font-bold text-xs tracking-widest uppercase">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> BACK
+            </a>
+            <nav class="hidden md:flex items-center justify-center flex-1">
+                <div class="glass px-6 py-2 rounded-full flex items-center gap-8">
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-green-400 transition-all text-white/50" href="Gym.html">Home</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] text-green-400" href="weight-loss.html">Weight Loss</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-green-400 transition-all text-white/50" href="muscle-build.html">Muscle Build</a>
+                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-green-400 transition-all text-white/50" href="weight-gain.html">Weight Gain</a>
+                </div>
+            </nav>
+            <div class="w-32 hidden md:block"></div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(34,197,94,0.08),transparent_60%)]"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-green-400">Lean & Mean Protocol</span>
+            </div>
+            <h1 class="text-7xl md:text-9xl font-display leading-none mb-6 reveal">WEIGHT <span class="text-green-400">LOSS</span></h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-xl mx-auto mb-10 reveal">Precision-crafted low-calorie meals designed to shred body fat while preserving lean muscle mass.</p>
+            <div class="flex justify-center gap-4 reveal">
+                <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-green-500 hover:bg-green-400 text-black px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:shadow-[0_15px_40px_rgba(34,197,94,0.3)] hover:-translate-y-1">
+                    View Products
+                </button>
+                <button class="glass px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest text-white/70 hover:text-white transition-all">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/20">
+            <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-green-400/50 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-8 sticky top-[60px] z-40 bg-black/60 backdrop-blur-xl border-b border-white/5" id="filters">
+        <div class="container mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 hidden md:inline">Filter Your Fuel</span>
+                <div class="w-px h-4 bg-white/10 hidden md:block"></div>
+                <div class="flex gap-3">
+                    <button onclick="filterCards('all')" class="filter-btn active glass px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-green-400 border border-green-500/30 transition-all hover:-translate-y-0.5" data-filter="all">All</button>
+                    <button onclick="filterCards('high-protein')" class="filter-btn glass px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white/50 transition-all hover:-translate-y-0.5 hover:text-white" data-filter="high-protein">High Protein</button>
+                    <button onclick="filterCards('low-cal')" class="filter-btn glass px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white/50 transition-all hover:-translate-y-0.5 hover:text-white" data-filter="low-cal">Low Calorie</button>
+                    <button onclick="filterCards('mass')" class="filter-btn glass px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white/50 transition-all hover:-translate-y-0.5 hover:text-white" data-filter="mass">Mass Gain</button>
+                    <button onclick="filterCards('quick')" class="filter-btn glass px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white/50 transition-all hover:-translate-y-0.5 hover:text-white" data-filter="quick">Quick Meals</button>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs font-bold uppercase tracking-widest"><span id="product-count">4</span> Products</div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-20 relative" id="products">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+            </div>
+        </div>
+    </section>
+
+    <!-- 🍽 Featured Products -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">🍽 Curated Selection</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">TOP FUEL <span class="text-green-400">PICKS</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Carefully selected meals and supplements built for performance and consistency.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="featured-grid"></div>
+        </div>
+    </section>
+
+    <!-- 🔥 Goal-Based Products -->
+    <section class="py-20 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(34,197,94,0.04),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">🔥 Targeted Nutrition</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">FUEL BY YOUR <span class="text-green-400">GOAL</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="weight-loss.html" class="glass rounded-3xl p-8 border border-green-500/10 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(34,197,94,0.1)] transition-all duration-500 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><span class="text-3xl">🥗</span></div>
+                    <h3 class="text-2xl font-display mb-2">WEIGHT LOSS</h3>
+                    <p class="text-slate-400 text-sm">Low calorie, high protein meals designed to shred fat while preserving lean muscle.</p>
+                </a>
+                <a href="muscle-build.html" class="glass rounded-3xl p-8 border border-blue-500/10 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(59,130,246,0.1)] transition-all duration-500 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><span class="text-3xl">💪</span></div>
+                    <h3 class="text-2xl font-display mb-2">MUSCLE BUILD</h3>
+                    <p class="text-slate-400 text-sm">Balanced macro nutrition to fuel hypertrophy and support consistent growth.</p>
+                </a>
+                <a href="weight-gain.html" class="glass rounded-3xl p-8 border border-red-500/10 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(239,68,68,0.1)] transition-all duration-500 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"><span class="text-3xl">🔥</span></div>
+                    <h3 class="text-2xl font-display mb-2">WEIGHT GAIN</h3>
+                    <p class="text-slate-400 text-sm">High calorie, energy-dense options for maximum mass and explosive growth.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⚡ Popular Products -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">⚡ Community Favorites</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">MOST POPULAR <span class="text-green-400">CHOICES</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Tried, tested, and trusted by users focused on real results.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="popular-grid"></div>
+        </div>
+    </section>
+
+    <!-- 💪 Performance Meals -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(34,197,94,0.04),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="flex-1 reveal">
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">💪 Elite Tier</span>
+                    <h2 class="text-5xl md:text-6xl font-display leading-none mb-6">BUILT FOR <span class="text-green-400">PERFORMANCE</span></h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-lg">Meals designed to support strength, recovery, and endurance. Every macro calculated, every ingredient selected for maximum output.</p>
+                    <div class="flex gap-8">
+                        <div class="text-center"><div class="text-3xl font-display text-green-400">98%</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Absorption Rate</div></div>
+                        <div class="text-center"><div class="text-3xl font-display text-white">45g+</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Avg Protein</div></div>
+                        <div class="text-center"><div class="text-3xl font-display text-white">Zero</div><div class="text-[10px] uppercase text-slate-500 tracking-widest mt-1">Fillers</div></div>
+                    </div>
+                </div>
+                <div class="flex-1 grid grid-cols-2 gap-4 reveal" id="performance-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚀 Quick Add -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">🚀 Instant Builder</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">BUILD YOUR PLAN <span class="text-green-400">FAST</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Easily add meals and supplements to hit your daily targets.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="quick-add-grid"></div>
+        </div>
+    </section>
+
+    <!-- ⚖️ Macro-Based Selection -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="glass rounded-[40px] p-12 md:p-16 border border-green-500/10 reveal">
+                <div class="text-center mb-12">
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">⚖️ Precision Selection</span>
+                    <h2 class="text-4xl md:text-6xl font-display leading-none">CHOOSE BY <span class="text-green-400">MACROS</span></h2>
+                    <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Filter products based on protein, carbs, and calorie needs.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/[0.03] rounded-2xl p-6 border border-white/5 text-center hover:-translate-y-2 transition-all duration-300">
+                        <div class="text-4xl font-display text-green-400 mb-2">40g+</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-white mb-1">High Protein</div>
+                        <p class="text-slate-500 text-xs">Max recovery & muscle synthesis</p>
+                    </div>
+                    <div class="bg-white/[0.03] rounded-2xl p-6 border border-white/5 text-center hover:-translate-y-2 transition-all duration-300">
+                        <div class="text-4xl font-display text-white mb-2">80g+</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-white mb-1">High Carbs</div>
+                        <p class="text-slate-500 text-xs">Sustained energy & glycogen loading</p>
+                    </div>
+                    <div class="bg-white/[0.03] rounded-2xl p-6 border border-white/5 text-center hover:-translate-y-2 transition-all duration-300">
+                        <div class="text-4xl font-display text-slate-300 mb-2">≤300</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-white mb-1">Low Calorie</div>
+                        <p class="text-slate-500 text-xs">Deficit-friendly without sacrificing taste</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🧾 Clean Nutrition -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(34,197,94,0.05),transparent_50%)]"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 reveal">
+            <span class="text-[10px] font-black uppercase tracking-[0.3em] text-green-400/60 block mb-3">🧾 Clean Label</span>
+            <h2 class="text-5xl md:text-7xl font-display leading-none mb-4">PURE & BALANCED <span class="text-green-400">NUTRITION</span></h2>
+            <p class="text-slate-400 text-lg max-w-xl mx-auto mb-12">No unnecessary fillers — just what your body needs to perform.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="glass px-6 py-3 rounded-full border border-green-500/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ No Artificial Sweeteners</div>
+                <div class="glass px-6 py-3 rounded-full border border-green-500/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ Lab Tested</div>
+                <div class="glass px-6 py-3 rounded-full border border-green-500/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ Whole Food Ingredients</div>
+                <div class="glass px-6 py-3 rounded-full border border-green-500/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ GMP Certified</div>
+                <div class="glass px-6 py-3 rounded-full border border-green-500/10 text-sm text-white/70 hover:-translate-y-1 transition-all">✓ Zero Fillers</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendation -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,197,94,0.06),transparent_60%)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="glass rounded-[40px] p-12 md:p-16 border border-green-500/10">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 mb-6">
+                            <span class="material-symbols-outlined text-green-400 text-sm">auto_awesome</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-green-400">AI Powered</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-display mb-4">RECOMMENDED <span class="text-green-400">FOR YOU</span></h2>
+                        <p class="text-slate-400 text-lg mb-8 max-w-lg">Based on your goal, we recommend high-protein meals for optimal performance.</p>
+                        <button class="bg-green-500 hover:bg-green-400 text-black px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:shadow-[0_15px_40px_rgba(34,197,94,0.3)] hover:-translate-y-1">
+                            Optimize My Plan
+                        </button>
+                    </div>
+                    <div class="flex-1 grid grid-cols-2 gap-4" id="ai-picks"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp -->
+    <div class="fixed bottom-8 right-8 z-[100] group">
+        <a href="https://wa.me/+1234567890?text=Hi,%20I%20need%20help%20with%20weight%20loss" target="_blank" class="whatsapp-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+    </div>
+    <!-- AI Chatbot -->
+    <div class="fixed bottom-8 right-28 z-[100]">
+        <div id="ai-chat-window" class="chat-window fixed bottom-28 right-8 w-80 md:w-96 rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+            <div class="bg-violet-600 p-6 flex justify-between items-center text-white">
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center overflow-hidden"><img src="chatbot.png" class="w-full h-full object-cover" alt="AI"></div><span class="font-bold">KINETIC AI</span></div>
+                <button onclick="toggleChat()"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-6 h-60 overflow-y-auto space-y-4 text-zinc-300 text-sm">Hi! I can help you with your weight loss plan.</div>
+            <div class="p-4"><input id="chat-input" class="w-full bg-white/5 border border-white/10 rounded-xl p-2 text-white" placeholder="Type..." onkeydown="if(event.key==='Enter') sendMessage()"></div>
+        </div>
+        <button onclick="toggleChat()" class="ai-chat-btn w-16 h-16 rounded-full flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all overflow-hidden border-2 border-violet-500/50">
+            <img src="chatbot.png" class="w-full h-full object-cover" alt="AI Chat">
+        </button>
+    </div>
+
+    <script>
+    const products = [
+        { name: "Anabolic Chicken Bowl", cal: 650, protein: 45, carbs: 70, fats: 15, desc: "High-protein meal designed to support muscle recovery and growth.", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop", tags: ["high-protein","quick"], price: "₹1,249" },
+        { name: "Kinetic Oat Stack", cal: 520, protein: 25, carbs: 80, fats: 10, desc: "Perfect pre-workout fuel with slow-digesting carbs for sustained energy.", img: "https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=400&h=300&fit=crop", tags: ["quick"], price: "₹899" },
+        { name: "Mass Gainer Shake", cal: 900, protein: 50, carbs: 120, fats: 20, desc: "High-calorie shake for fast and effective weight gain.", img: "https://images.unsplash.com/photo-1553787499-6f9133860278?w=400&h=300&fit=crop", tags: ["mass","high-protein"], price: "₹1,099" },
+        { name: "Lean Protein Pack", cal: 300, protein: 40, carbs: 20, fats: 5, desc: "Low-calorie, high-protein option for fat loss and muscle retention.", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop", tags: ["low-cal","high-protein","quick"], price: "₹999" }
+    ];
+
+    function renderCards(list) {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = '';
+        list.forEach((p, i) => {
+            grid.innerHTML += `
+            <div class="float-card glass rounded-3xl overflow-hidden border border-white/5 group cursor-pointer" style="animation-delay: ${i * 0.3}s" data-tags="${p.tags.join(',')}">
+                <div class="relative h-48 overflow-hidden">
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-[10px] font-bold text-green-400 uppercase tracking-widest">${p.cal} kcal</div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h3 class="font-bold text-lg text-white">${p.name}</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">${p.desc}</p>
+                    <div class="flex gap-4 text-xs">
+                        <div><span class="text-green-400 font-black">${p.protein}g</span> <span class="text-slate-500">protein</span></div>
+                        <div><span class="text-slate-300 font-black">${p.carbs}g</span> <span class="text-slate-500">carbs</span></div>
+                        <div><span class="text-slate-300 font-black">${p.fats}g</span> <span class="text-slate-500">fats</span></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-xl font-display text-white">${p.price}</span>
+                        <button class="bg-green-500 hover:bg-green-400 text-black px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:-translate-y-0.5">Add to Plan</button>
+                    </div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('product-count').textContent = list.length;
+    }
+
+    function filterCards(tag) {
+        document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('text-green-400','border-green-500/30'); b.classList.add('text-white/50'); });
+        event.target.classList.add('text-green-400','border-green-500/30'); event.target.classList.remove('text-white/50');
+        if (tag === 'all') { renderCards(products); } else { renderCards(products.filter(p => p.tags.includes(tag))); }
+    }
+
+    function renderAIPicks() {
+        const picks = products.filter(p => p.tags.includes('high-protein')).slice(0, 4);
+        const container = document.getElementById('ai-picks');
+        container.innerHTML = '';
+        picks.forEach(p => {
+            container.innerHTML += `
+            <div class="glass rounded-2xl p-4 border border-green-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                <img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-3" alt="${p.name}" />
+                <div class="text-sm font-bold text-white">${p.name}</div>
+                <div class="text-[10px] text-green-400 font-bold mt-1">${p.cal} kcal · ${p.protein}g protein</div>
+            </div>`;
+        });
+    }
+
+    function renderExtraSections() {
+        // Featured (top 3)
+        const featured = document.getElementById('featured-grid');
+        products.slice(0, 3).forEach(p => {
+            featured.innerHTML += `<div class="float-card glass rounded-3xl overflow-hidden border border-white/5 group cursor-pointer">
+                <div class="relative h-56 overflow-hidden"><img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4"><h3 class="font-bold text-lg text-white">${p.name}</h3><p class="text-green-400 text-xs font-bold mt-1">${p.cal} kcal · ${p.protein}g protein · ${p.carbs}g carbs</p></div></div></div>`;
+        });
+
+        // Popular (top 2 by protein)
+        const popular = document.getElementById('popular-grid');
+        [...products].sort((a, b) => b.protein - a.protein).slice(0, 2).forEach(p => {
+            popular.innerHTML += `<div class="glass rounded-3xl p-8 border border-white/5 flex items-center gap-6 group hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(34,197,94,0.08)] transition-all duration-500">
+                <img src="${p.img}" alt="${p.name}" class="w-24 h-24 rounded-2xl object-cover group-hover:scale-105 transition-transform"/>
+                <div class="flex-1"><h3 class="font-bold text-lg text-white mb-1">${p.name}</h3><p class="text-slate-500 text-xs mb-2">${p.desc}</p><div class="flex gap-3 text-xs"><span class="text-green-400 font-black">${p.protein}g protein</span><span class="text-slate-400">${p.cal} kcal</span></div></div>
+                <button class="bg-green-500 hover:bg-green-400 text-black px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all">Add</button></div>`;
+        });
+
+        // Performance (all 4)
+        const perf = document.getElementById('performance-grid');
+        products.forEach(p => {
+            perf.innerHTML += `<div class="glass rounded-2xl p-4 border border-green-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                <img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-3" alt="${p.name}"/><div class="text-sm font-bold text-white">${p.name}</div><div class="text-[10px] text-green-400 font-bold mt-1">${p.cal} kcal</div></div>`;
+        });
+
+        // Quick Add (all 4 compact)
+        const quick = document.getElementById('quick-add-grid');
+        products.forEach(p => {
+            quick.innerHTML += `<div class="glass rounded-2xl p-4 border border-white/5 text-center hover:-translate-y-2 hover:border-green-500/20 transition-all duration-300 cursor-pointer group">
+                <img src="${p.img}" class="w-full h-20 object-cover rounded-xl mb-3 group-hover:scale-105 transition-transform" alt="${p.name}"/>
+                <div class="text-xs font-bold text-white mb-1">${p.name}</div><div class="text-[10px] text-slate-500 mb-3">${p.cal} kcal</div>
+                <button class="bg-green-500/20 hover:bg-green-500 text-green-400 hover:text-black w-full py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all">+ Add</button></div>`;
+        });
+    }
+
+    function toggleChat() { document.getElementById('ai-chat-window').classList.toggle('active'); }
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        if (input.value.trim()) {
+            const c = document.getElementById('chat-messages');
+            const d = document.createElement('div'); d.className = 'bg-violet-600 p-3 rounded-xl ml-auto max-w-[80%]'; d.innerText = input.value.trim(); c.appendChild(d);
+            input.value = '';
+            setTimeout(() => { const r = document.createElement('div'); r.className = 'bg-white/5 p-3 rounded-xl max-w-[80%]'; r.innerText = "For weight loss, I recommend high-protein, low-carb meals. Try the Egg White Omelette!"; c.appendChild(r); c.scrollTop = c.scrollHeight; }, 800);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCards(products);
+        renderAIPicks();
+        renderExtraSections();
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal').forEach(el => {
+            gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+        });
+        document.querySelectorAll('.float-card').forEach((el, i) => {
+            gsap.fromTo(el, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, delay: i * 0.1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%" } });
+        });
+    });
+    </script>
+</body>
+</html>

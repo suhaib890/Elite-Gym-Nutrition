@@ -131,14 +131,13 @@
                     <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/90" href="Gym.html">Home</a>
                     <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="bulk1.html">Protocol</a>
                     <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="Bulkmeal.html">Meals</a>
-                    <a class="text-xs font-bold uppercase tracking-[0.2em] hover:text-primary transition-all text-white/50" href="supplements.html">Supps</a>
                 </div>
             </nav>
 
             <div class="flex-shrink-0 w-32 hidden md:flex justify-end">
-                <button class="bg-primary hover:bg-red-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105">
+                <a href="join-club.html" class="bg-primary hover:bg-red-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105 inline-block text-center">
                     JOIN CLUB
-                </button>
+                </a>
             </div>
         </div>
     </nav>
@@ -147,37 +146,64 @@
     <section id="home" class="relative h-[400vh] w-full">
         <div class="sticky top-0 h-screen w-full overflow-hidden bg-background-dark" id="hero-canvas-wrapper">
             <!-- Background Text -->
-            <div class="absolute inset-0 flex items-center justify-center z-0">
-                <h1 id="bg-text" class="bg-text-large text-white uppercase select-none">STRAWBERRY</h1>
+            <div class="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
+                <h1 id="bg-text" class="bg-text-large text-white uppercase select-none">FRESH</h1>
             </div>
 
-            <!-- Three.js Canvas Container -->
-            <div id="hero-3d-container" class="absolute inset-0 z-10"></div>
-
-            <!-- Content Overlay -->
-            <div class="container mx-auto px-6 h-full flex items-center relative z-20 hero-content">
-                <div class="max-w-2xl space-y-8" id="hero-text-content">
-                    <div id="product-tag" class="inline-block px-4 py-1 rounded-full border border-primary text-primary text-sm font-bold uppercase tracking-widest">Performance Series</div>
-                    <h2 id="product-title" class="text-7xl md:text-9xl font-display leading-none">STRAWBERRY<br /><span class="text-primary">ISOLATE</span></h2>
-                    <p id="product-desc" class="text-slate-400 text-lg md:text-xl max-w-md">Ignite your recovery with the pure power of strawberries. 25g of fast-absorbing protein for peak performance.</p>
-                    <div id="product-stats" class="flex gap-8">
-                        <div><div class="text-3xl font-display text-white">25G</div><div class="text-xs uppercase text-slate-500">Protein</div></div>
-                        <div><div class="text-3xl font-display text-white">120</div><div class="text-xs uppercase text-slate-500">Calories</div></div>
-                        <div><div class="text-3xl font-display text-white">0G</div><div class="text-xs uppercase text-slate-500">Sugar</div></div>
+            <!-- Content Container -->
+            <div class="container mx-auto px-6 h-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 relative z-20 pb-20 pt-24 lg:pt-0">
+                
+                <!-- Text Content (Top on Mobile, Left on Desktop) -->
+                <div class="flex-1 w-full flex flex-col items-center text-center lg:items-start lg:text-left gap-6 z-20" id="hero-text-content">
+                    <h2 id="product-title" class="text-6xl sm:text-7xl lg:text-9xl font-display leading-none">FRESH<br /><span class="text-[#22C55E]">INGREDIENTS</span></h2>
+                    
+                    <p id="product-desc" class="text-slate-400 text-base md:text-lg lg:text-xl max-w-md">Farm-fresh, unprocessed whole foods. Rich in vitamins, minerals, and natural energy to fuel your day.</p>
+                    
+                    <ul class="flex flex-col gap-2 text-slate-300 text-sm md:text-base font-medium items-center lg:items-start text-left">
+                        <li class="flex items-center justify-center lg:justify-start gap-2">
+                            <span class="material-icons-round text-sm text-white/50">check_circle</span>
+                            High protein for muscle recovery
+                        </li>
+                        <li class="flex items-center justify-center lg:justify-start gap-2">
+                            <span class="material-icons-round text-sm text-white/50">check_circle</span>
+                            Fast absorption for quick results
+                        </li>
+                        <li class="flex items-center justify-center lg:justify-start gap-2">
+                            <span class="material-icons-round text-sm text-white/50">check_circle</span>
+                            Supports strength and endurance
+                        </li>
+                        <li class="flex items-center justify-center lg:justify-start gap-2">
+                            <span class="material-icons-round text-sm text-white/50">check_circle</span>
+                            Clean and balanced nutrition
+                        </li>
+                        <li class="flex items-center justify-center lg:justify-start gap-2">
+                            <span class="material-icons-round text-sm text-white/50">check_circle</span>
+                            Ideal for post-workout use
+                        </li>
+                    </ul>
+                    
+                    <div id="product-stats" class="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-8">
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">100%</div><div class="text-[10px] md:text-xs uppercase text-slate-500">NATURAL</div></div>
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">0G</div><div class="text-[10px] md:text-xs uppercase text-slate-500">PRESERVATIVES</div></div>
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">100%</div><div class="text-[10px] md:text-xs uppercase text-slate-500">ORGANIC</div></div>
                     </div>
-                    <div class="flex items-center gap-6 pt-4">
-                        <button class="bg-primary hover:bg-red-500 text-white px-10 py-5 rounded-full font-bold transition-all transform hover:scale-105 flex items-center gap-2">
+                    
+                    <div class="flex flex-row items-center justify-center lg:justify-start gap-4 lg:gap-6 w-full pt-2">
+                        <button class="bg-primary hover:bg-red-500 text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-2 whitespace-nowrap text-sm flex-shrink-0">
                             ADD TO CART <span class="material-icons-round">shopping_cart</span>
                         </button>
-                        <div class="text-4xl font-display tracking-wider" id="product-price">₹4,199</div>
+                        <div class="text-3xl lg:text-4xl font-display tracking-wider whitespace-nowrap" id="product-price">₹1,499</div>
                     </div>
                 </div>
+
+                <!-- 3D Canvas Container (Bottom on Mobile, Right on Desktop) -->
+                <div id="hero-3d-container" class="flex-1 w-full h-[40vh] lg:h-[80vh] relative z-10 flex items-center justify-center"></div>
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 z-30">
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 z-30 pointer-events-none">
                 <span class="text-[10px] uppercase tracking-[0.3em]">Scroll to Explore</span>
-                <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+                <div class="w-px h-8 md:h-12 bg-gradient-to-b from-primary to-transparent"></div>
             </div>
         </div>
     </section>
@@ -429,6 +455,43 @@
         </div>
     </section>
 
+    <!-- 📍 Find Us Section -->
+    <section class="py-24 bg-background-dark border-y border-white/5 relative z-40" id="find-us">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-item">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 block mb-3">📍 Location</span>
+                <h2 class="text-5xl md:text-7xl font-display leading-none">FIND <span class="text-primary">US</span></h2>
+                <p class="text-slate-400 text-lg mt-4 max-w-lg mx-auto">Visit our elite facility and experience premium nutrition firsthand.</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto reveal-item">
+                <!-- Map Container -->
+                <div class="w-full h-[350px] md:h-[450px] rounded-[40px] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative group bg-zinc-900">
+                    <div class="absolute inset-0 bg-primary/20 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none z-10"></div>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.686524329241!2d77.30050867549774!3d28.54914107570995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce557efc41627%3A0x7907fa34a083c4a2!2sA%2050%2C%20Gym%20City%2C%2051%20Main%20Road%2C%20Thokar%20Number%206%2C%20Shaheen%20Bagh%2C%20Jamia%20Nagar%2C%20Okhla%2C%20New%20Delhi%2C%20Delhi%20110025!5e0!3m2!1sen!2sin!4v1713759900000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: grayscale(20%) contrast(1.2);" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="relative z-0"
+                    ></iframe>
+                </div>
+                
+                <!-- Action Button -->
+                <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 flex justify-center w-full z-20">
+                    <a href="https://maps.app.goo.gl/CMWR7UsiX6PJyuNr6" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-3 bg-primary hover:bg-red-500 text-white px-10 py-5 rounded-full font-black text-sm uppercase tracking-widest transition-all shadow-[0_15px_40px_rgba(239,68,68,0.4)] hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(239,68,68,0.6)]">
+                        <span class="material-icons-round">directions</span>
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Premium Footer -->
     <footer class="relative z-40 overflow-hidden" style="background: linear-gradient(180deg, #0A0A0A 0%, #111113 30%, #f8fafc 100%);">
         <!-- Decorative top border glow -->
@@ -540,38 +603,41 @@
     <script>
         const productsData = [
             { 
-                title: "STRAWBERRY<br /><span class='text-[#EF4444]'>ISOLATE</span>", 
-                desc: "Ignite your recovery with the pure power of strawberries. 25g of protein for peak performance.", 
-                price: "₹4,199", 
-                bg: "STRAWBERRY", 
-                color: "#EF4444", 
+                title: "FRESH<br /><span class='text-[#22C55E]'>INGREDIENTS</span>", 
+                desc: "Farm-fresh, unprocessed whole foods. Rich in vitamins, minerals, and natural energy to fuel your day.", 
+                price: "₹1,499", bg: "FRESH", color: "#22C55E", 
+                gradient: "radial-gradient(circle at 70% 50%, #052e16 0%, #0a0a0a 100%)",
+                img: "pic1.jpeg",
+                stats: ["100%", "NATURAL", "0G", "PRESERVATIVES", "100%", "ORGANIC"]
+            },
+            { 
+                title: "POWER<br /><span class='text-[#EAB308]'>BOWL</span>", 
+                desc: "Nutrient-dense superfoods packed with healthy fats, plant protein, and complex carbs for sustained energy.", 
+                price: "₹2,899", bg: "POWER", color: "#EAB308", 
+                gradient: "radial-gradient(circle at 70% 50%, #422006 0%, #0a0a0a 100%)",
+                img: "pic2.jpeg",
+                stats: ["25G", "PROTEIN", "450", "CALORIES", "15G", "FIBER"]
+            },
+            { 
+                title: "LEAN<br /><span class='text-[#EF4444]'>PROTEIN</span>", 
+                desc: "Perfectly portioned macro-balanced meals. Designed specifically to build lean muscle and burn fat.", 
+                price: "₹3,199", bg: "LEAN", color: "#EF4444", 
                 gradient: "radial-gradient(circle at 70% 50%, #450a0a 0%, #0a0a0a 100%)",
-                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCLbSZKklrLQwXA5NqVlGPObMxa0m_vii4p4EQ05FGubLjE4__3fKS3KdQd11idM98p2W8qUU3jTNq6eRLjGXq9s9R1Ee9omGt9XI9_D9EMr0IAj4FZVYSb1qToJYX3gOQjfpOdESd8RHZ3qIJeIY0zMozEByVlZW1lqllxLGIY4sELE8EDjAcEvzv1xRC6LqIIHLnl8N0petH2q7Ligc4uKlt2GcmbJIyUNDXct-dZ81oy0tpuXyZrkKx8cUVFNPdn_pRuF-1jIg",
-                particles: 0xff4444
+                img: "pic3.jpeg",
+                stats: ["45G", "PROTEIN", "350", "CALORIES", "0G", "SUGAR"]
             },
             { 
-                title: "COCOA CRUSH<br /><span class='text-[#D97706]'>GAINER</span>", 
-                desc: "Massive growth fueled by velvet cocoa. Complex carbohydrates for ultimate energy.", 
-                price: "₹4,599", 
-                bg: "CHOCOLATE", 
-                color: "#D97706", 
-                gradient: "radial-gradient(circle at 70% 50%, #451a03 0%, #0a0a0a 100%)",
-                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDDiHSFf2j-D-zNeTerRIUdECDxA4sFI4rgjSLcIv5TOx-F0WbJFx6cjmq549sAvHrsAhKak-aQ5OPWKSvwQB-ZGaf_M0lygg3j4R9ycmgc7x2wHvijLwbl5f25eVLnbk2fsCmban84ZNxbwvA1UmC0MY1I-KfoQdMk5y6KBn7DnbrewHK76fX_aw-6yeCFK8P61Dc0astPXlVJL9xzMgeAQ4EEwSQzIr0t5onY2BNooc9HkuMqFPEsdu-Wt31LI75N23ZT1zu0_Y8",
-                particles: 0xd97706
-            },
-            { 
-                title: "DARK BERRY<br /><span class='text-[#A855F7]'>RECOVERY</span>", 
-                desc: "Potent acai and blackberry blend. Antioxidant wealth for cellular health.", 
-                price: "₹3,399", 
-                bg: "DARK BERRY", 
-                color: "#A855F7", 
-                gradient: "radial-gradient(circle at 70% 50%, #2e1065 0%, #0a0a0a 100%)",
-                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBW9VFCD0rZ14MRjMwmpG9P0FGN6tWuibLo260bHF2gSynHSzXV_5yV3ksZob2f2QiNcCx2WFJ62P0QhMY0Jx3SBKuAp8IxRnkyWHFKSZN1idqZWtZs9eZ7jBb3zrtu_iUDSxeo0EDNtT4byNJ_Hgh6ks0Beif1iPcf5mo-KA_1Gz9jL3W1hAPoeQyY2bMJqCZws0oEOajJZ6Z_nL_ArUHwQhmVnwB7LBGDlOnYaTnenKXgIorkCTLrxzFQOYh_JbHT3y-GFSzwX7M",
-                particles: 0xa855f7
+                title: "HYDRATION<br /><span class='text-[#F43F5E]'>BOOST</span>", 
+                desc: "Fresh watermelon spheres infused with mint. Ultimate hydration and recovery after intense workouts.", 
+                price: "₹1,299", bg: "HYDRATE", color: "#F43F5E", 
+                gradient: "radial-gradient(circle at 70% 50%, #4c0519 0%, #0a0a0a 100%)",
+                img: "pic4.jpeg",
+                stats: ["92%", "WATER", "30", "CALORIES", "100%", "REFRESHING"]
             }
         ];
 
         let scene, camera, renderer, mealGroup, pointLight, ambientLight;
+        let bgElements = [];
         let meals = [];
         let currentIndex = 0;
         let isChanging = false;
@@ -580,54 +646,58 @@
         function initHero3D() {
             const container = document.getElementById('hero-3d-container');
             scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0a0a0a, 0.025);
+
             camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-            camera.position.z = 12;
+            camera.position.z = 14;
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             renderer.setSize(container.clientWidth, container.clientHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(renderer.domElement);
 
-            ambientLight = new THREE.AmbientLight(0xffffff, 1);
+            ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
             scene.add(ambientLight);
 
-            pointLight = new THREE.PointLight(0xff4444, 15, 30);
-            pointLight.position.set(5, 5, 5);
+            const keyLight = new THREE.SpotLight(0xfff1f2, 5, 50, 0.6, 1, 1);
+            keyLight.position.set(5, 8, 5);
+            scene.add(keyLight);
+
+            const rimLight1 = new THREE.SpotLight(0xea580c, 8, 50, 0.8, 1, 1);
+            rimLight1.position.set(-8, 3, -6);
+            scene.add(rimLight1);
+
+            const rimLight2 = new THREE.SpotLight(0xb45309, 8, 50, 0.8, 1, 1);
+            rimLight2.position.set(8, -3, -6);
+            scene.add(rimLight2);
+            
+            pointLight = new THREE.PointLight(0xff4444, 3, 20);
+            pointLight.position.set(0, 0, 5);
             scene.add(pointLight);
 
             mealGroup = new THREE.Group();
             scene.add(mealGroup);
 
             const loader = new THREE.TextureLoader();
-            loader.setCrossOrigin('anonymous');
 
+            // Create central images perfectly handling transparent PNGs
             productsData.forEach((data, i) => {
                 const group = new THREE.Group();
+                const tex = loader.load(data.img);
+                if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
                 
-                // Bowl Mesh (using a curved plane for better texture display)
-                const geometry = new THREE.SphereGeometry(3, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
-                const material = new THREE.MeshStandardMaterial({ 
-                    map: loader.load(data.img),
-                    side: THREE.DoubleSide,
-                    roughness: 0.3,
-                    metalness: 0.2
+                // Transparent material to show perfect cutouts instead of gray boxes
+                const texMat = new THREE.MeshBasicMaterial({ 
+                    map: tex, 
+                    transparent: true,
+                    alphaTest: 0.05,
+                    side: THREE.DoubleSide
                 });
-                const bowl = new THREE.Mesh(geometry, material);
-                bowl.rotation.x = Math.PI / 1.5;
-                group.add(bowl);
-
-                // Add floating particles around the meal
-                const particles = new THREE.Group();
-                for(let j=0; j<15; j++) {
-                    const p = new THREE.Mesh(
-                        new THREE.IcosahedronGeometry(Math.random() * 0.2, 0),
-                        new THREE.MeshStandardMaterial({ color: data.particles, transparent: true, opacity: 0.6 })
-                    );
-                    p.position.set((Math.random()-0.5)*10, (Math.random()-0.5)*10, (Math.random()-0.5)*10);
-                    p.userData.speed = Math.random() * 0.02;
-                    particles.add(p);
-                }
-                group.add(particles);
+                
+                const mainGeo = new THREE.PlaneGeometry(7, 7);
+                const mainObj = new THREE.Mesh(mainGeo, texMat);
+                group.add(mainObj);
+                group.userData.mainObj = mainObj;
 
                 group.position.z = i === 0 ? 0 : -20;
                 group.scale.set(i === 0 ? 1 : 0.1, i === 0 ? 1 : 0.1, i === 0 ? 1 : 0.1);
@@ -637,6 +707,58 @@
                 meals.push(group);
             });
 
+            // Generate floating 3D background elements (rotating with depth)
+            const geometries = [
+                new THREE.IcosahedronGeometry(0.5, 0),
+                new THREE.TetrahedronGeometry(0.6, 0),
+                new THREE.BoxGeometry(0.5, 0.5, 0.5),
+                new THREE.SphereGeometry(0.3, 16, 16)
+            ];
+            const mats = [
+                new THREE.MeshPhysicalMaterial({ color: 0x222222, metalness: 0.9, roughness: 0.1, clearcoat: 1 }),
+                new THREE.MeshPhysicalMaterial({ color: 0xef4444, metalness: 0.5, roughness: 0.5, emissive: 0xef4444, emissiveIntensity: 0.2 }),
+                new THREE.MeshPhysicalMaterial({ color: 0xd97706, metalness: 0.5, roughness: 0.5, emissive: 0xd97706, emissiveIntensity: 0.2 })
+            ];
+
+            for(let i=0; i<40; i++) {
+                const geo = geometries[Math.floor(Math.random() * geometries.length)];
+                const mat = mats[Math.floor(Math.random() * mats.length)];
+                const mesh = new THREE.Mesh(geo, mat);
+                
+                mesh.userData = {
+                    radius: 6 + Math.random() * 10,
+                    angle: Math.random() * Math.PI * 2,
+                    speed: (Math.random() - 0.5) * 0.02,
+                    yBase: (Math.random() - 0.5) * 15,
+                    yFreq: 0.5 + Math.random(),
+                    yAmp: 1 + Math.random() * 2,
+                    rotSpeedX: (Math.random() - 0.5) * 0.05,
+                    rotSpeedY: (Math.random() - 0.5) * 0.05
+                };
+                
+                mesh.position.set(
+                    Math.cos(mesh.userData.angle) * mesh.userData.radius,
+                    mesh.userData.yBase,
+                    Math.sin(mesh.userData.angle) * mesh.userData.radius - 5
+                );
+                
+                scene.add(mesh);
+                bgElements.push(mesh);
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            window.addEventListener('resize', () => {
+                if(container && camera && renderer) {
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            });
+
             animateHero();
             setupHeroGSAP();
         }
@@ -644,15 +766,15 @@
         function switchMeal(nextIndex) {
             if (isChanging || nextIndex === currentIndex) return;
             isChanging = true;
-
+            
             const nextMeal = meals[nextIndex];
             const currentMeal = meals[currentIndex];
             const nextData = productsData[nextIndex];
 
-            // Update UI with smooth fade
+            // Smooth UI Transition
             gsap.to(['#product-title', '#product-desc', '#product-stats', '#product-price', '#bg-text'], {
                 opacity: 0,
-                y: 20,
+                x: -30,
                 duration: 0.5,
                 onComplete: () => {
                     document.getElementById('product-title').innerHTML = nextData.title;
@@ -660,63 +782,48 @@
                     document.getElementById('product-price').innerText = nextData.price;
                     document.getElementById('bg-text').innerText = nextData.bg;
                     document.getElementById('hero-canvas-wrapper').style.background = nextData.gradient;
-                    pointLight.color.set(nextData.particles);
+                    
+                    document.getElementById('product-stats').innerHTML = `
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">${nextData.stats[0]}</div><div class="text-[10px] md:text-xs uppercase text-slate-500">${nextData.stats[1]}</div></div>
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">${nextData.stats[2]}</div><div class="text-[10px] md:text-xs uppercase text-slate-500">${nextData.stats[3]}</div></div>
+                        <div class="flex flex-col items-center lg:items-start"><div class="text-2xl lg:text-3xl font-display text-white">${nextData.stats[4]}</div><div class="text-[10px] md:text-xs uppercase text-slate-500">${nextData.stats[5]}</div></div>
+                    `;
+                    
+                    pointLight.color.set(nextData.color);
 
-                    gsap.to(['#product-title', '#product-desc', '#product-stats', '#product-price', '#bg-text'], {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.8,
-                        stagger: 0.1,
-                        ease: "power2.out"
-                    });
+                    gsap.fromTo(['#product-title', '#product-desc', '#product-stats', '#product-price', '#bg-text'], 
+                        { x: 30, opacity: 0 },
+                        { opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }
+                    );
                 }
             });
 
-            // 3D Transition
+            // Smooth 3D Image Transition
             const tl = gsap.timeline({ onComplete: () => { isChanging = false; currentIndex = nextIndex; } });
-
-            // Scale out current
+            
             tl.to(currentMeal.scale, { x: 0.1, y: 0.1, z: 0.1, duration: 1, ease: "power2.inOut" }, 0);
             tl.to(currentMeal.position, { z: -20, duration: 1, ease: "power2.inOut" }, 0);
             tl.to(currentMeal.rotation, { y: Math.PI, duration: 1 }, 0);
             tl.set(currentMeal, { visible: false }, 1);
 
-            // Scale in next
             tl.set(nextMeal, { visible: true }, 0.5);
             tl.fromTo(nextMeal.position, { z: 20 }, { z: 0, duration: 1, ease: "power2.out" }, 0.5);
             tl.fromTo(nextMeal.scale, { x: 0.1, y: 0.1, z: 0.1 }, { x: 1, y: 1, z: 1, duration: 1, ease: "back.out(1.7)" }, 0.5);
             tl.fromTo(nextMeal.rotation, { y: -Math.PI }, { y: 0, duration: 1 }, 0.5);
+            
+            // Dramatic camera zoom
+            gsap.to(camera.position, {
+                z: 18,
+                duration: 0.8,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut"
+            });
         }
 
         function setupHeroGSAP() {
             gsap.registerPlugin(ScrollTrigger);
-
-            // Background Bottles Animation
-            const bgBottles = [];
-            const bottleColors = [0xff4444, 0x22c55e, 0x3b82f6];
             
-            for(let i=0; i<10; i++) {
-                const bGroup = new THREE.Group();
-                const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 2, 32), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 }));
-                const bLabel = new THREE.Mesh(new THREE.CylinderGeometry(0.81, 0.81, 1, 32, 1, true), new THREE.MeshStandardMaterial({ color: bottleColors[i%3], emissive: bottleColors[i%3], emissiveIntensity: 0.3 }));
-                const bLid = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.8, 0.4, 32), new THREE.MeshStandardMaterial({ color: 0x000000 }));
-                bLid.position.y = 1.2;
-                bGroup.add(bBody, bLabel, bLid);
-                
-                bGroup.userData = {
-                    xOff: (Math.random()-0.5) * 20,
-                    yBase: 15 - (i * 5),
-                    zPos: -10 - (Math.random() * 15),
-                    rotSpd: (Math.random()-0.5) * 0.02,
-                    scrollSpd: 0.5 + Math.random() * 2
-                };
-                bGroup.position.set(bGroup.userData.xOff, bGroup.userData.yBase, bGroup.userData.zPos);
-                bGroup.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
-                scene.add(bGroup);
-                bgBottles.push(bGroup);
-            }
-
-            // Continuous Scroll Control for Hero and Background
             ScrollTrigger.create({
                 trigger: "#home",
                 start: "top top",
@@ -724,120 +831,48 @@
                 scrub: true,
                 onUpdate: (self) => {
                     const prog = self.progress;
-                    const scrollY = window.scrollY;
-                    
-                    // Main Hero Switching
                     const targetIdx = Math.min(Math.floor(prog * productsData.length), productsData.length - 1);
                     if (targetIdx !== currentIndex && !isChanging) {
                         switchMeal(targetIdx);
                     }
-
-                    // Background Bottles Scroll Logic
-                    bgBottles.forEach(b => {
-                        const data = b.userData;
-                        b.position.y = data.yBase - (scrollY * 0.02 * data.scrollSpd);
-                        b.rotation.y += 0.01;
-                        b.rotation.x += 0.005;
-                        
-                        // Scale for depth
-                        const s = 0.4 + Math.sin(prog * Math.PI) * 0.1;
-                        b.scale.set(s, s, s);
-
-                        // Recycle
-                        if (b.position.y < -30) {
-                            data.yBase += 50;
-                        } else if (b.position.y > 30) {
-                            data.yBase -= 50;
-                        }
-                    });
                 }
             });
-
-            // Interaction: Mouse Tilt
-            window.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-            });
-
-            initFloatingAssets();
-        }
-
-        // --- Premium Floating Background Assets ---
-        function initFloatingAssets() {
-            const assetsContainer = document.createElement('div');
-            assetsContainer.id = 'floating-assets-container';
-            assetsContainer.className = 'fixed inset-0 pointer-events-none z-[-1] overflow-hidden';
-            document.body.appendChild(assetsContainer);
-
-            const assetUrls = [
-                'chocolate_splash_isolated_1776721754707.png',
-                'rolled_oats_floating_1776721773006.png',
-                'blueberries_premium_1776721790831.png'
-            ];
-
-            // Create 12 floating elements starting from mid-page
-            for (let i = 0; i < 12; i++) {
-                const img = document.createElement('img');
-                img.src = assetUrls[i % assetUrls.length];
-                img.className = 'absolute w-32 md:w-48 opacity-40 mix-blend-screen blur-[1px] hover:blur-0 transition-all duration-700';
-                
-                // Random starting positions from middle to bottom
-                const x = Math.random() * 100;
-                const y = 50 + Math.random() * 150; // Start from 50% height down to 200%
-                
-                img.style.left = `${x}%`;
-                img.style.top = `${y}%`;
-                img.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random()})`;
-                
-                assetsContainer.appendChild(img);
-
-                // 1. Circular Floating Animation
-                gsap.to(img, {
-                    x: "random(-50, 50)",
-                    y: "random(-50, 50)",
-                    rotation: "random(-360, 360)",
-                    duration: "random(10, 20)",
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "sine.inOut"
-                });
-
-                // 2. Scroll Parallax Downward
-                gsap.to(img, {
-                    scrollTrigger: {
-                        trigger: "body",
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: "random(1, 3)", // Different speeds for depth
-                    },
-                    y: "+=800", // Move down as you scroll
-                    rotation: "+=180",
-                    scale: "+=0.2",
-                    ease: "none"
-                });
-            }
         }
 
         function animateHero() {
             requestAnimationFrame(animateHero);
             const time = Date.now() * 0.001;
 
+            // Animate Central Images
             meals.forEach((m, i) => {
                 if (m.visible) {
-                    m.rotation.y += 0.005;
-                    m.position.y = Math.sin(time) * 0.2;
+                    const breathe = 1 + Math.sin(time * 2) * 0.05;
+                    m.scale.set(breathe, breathe, breathe);
                     
-                    // Particles motion
-                    m.children[1].children.forEach(p => {
-                        p.position.y += Math.sin(time + p.position.x) * 0.01;
-                        p.rotation.x += p.userData.speed;
-                    });
+                    const mainObj = m.userData.mainObj;
+                    mainObj.rotation.y = Math.sin(time * 0.5) * 0.2;
+                    mainObj.rotation.x = Math.cos(time * 0.4) * 0.15;
+                    mainObj.position.y = Math.sin(time) * 0.3;
                 }
             });
 
-            // Smooth Mouse Tilt
-            mealGroup.rotation.y += (mouseX * 0.2 - mealGroup.rotation.y) * 0.05;
-            mealGroup.rotation.x += (-mouseY * 0.2 - mealGroup.rotation.x) * 0.05;
+            // Animate Background Floating Elements
+            bgElements.forEach(mesh => {
+                const data = mesh.userData;
+                data.angle += data.speed;
+                
+                mesh.position.x = Math.cos(data.angle) * data.radius;
+                mesh.position.z = Math.sin(data.angle) * data.radius - 5;
+                mesh.position.y = data.yBase + Math.sin(time * data.yFreq) * data.yAmp;
+                
+                mesh.rotation.x += data.rotSpeedX;
+                mesh.rotation.y += data.rotSpeedY;
+            });
+
+            // Parallax camera
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY * 2 - camera.position.y) * 0.05;
+            camera.lookAt(0, 0, 0);
 
             renderer.render(scene, camera);
         }

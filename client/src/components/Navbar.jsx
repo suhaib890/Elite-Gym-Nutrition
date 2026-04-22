@@ -37,8 +37,13 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="glass-panel rounded-full px-4 py-2 text-sm font-semibold text-sand">
-          Plan Items: {planCount}
+        <div className="flex items-center gap-4">
+          <div className="glass-panel rounded-full px-4 py-2 text-sm font-semibold text-sand">
+            Plan Items: {planCount}
+          </div>
+          <NavLink to="/join-club" className="hidden xl:block bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all transform hover:scale-105 shadow-[0_10px_20px_rgba(239,68,68,0.2)] hover:shadow-[0_15px_30px_rgba(239,68,68,0.4)]">
+            JOIN CLUB
+          </NavLink>
         </div>
       </div>
 

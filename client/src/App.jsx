@@ -3,6 +3,7 @@ import AppLayout from "./components/AppLayout";
 import CollectionPage from "./pages/CollectionPage";
 import GoalPage from "./pages/GoalPage";
 import HomePage from "./pages/HomePage";
+import JoinClubPage from "./pages/JoinClubPage";
 
 const themes = {
   "weight-loss": {
@@ -174,6 +175,7 @@ export default function App() {
         <Route path="/meals" element={<CollectionPage {...collectionPages.meals} />} />
         <Route path="/supplements" element={<CollectionPage {...collectionPages.supplements} />} />
         <Route path="/protocol" element={<CollectionPage {...collectionPages.protocol} />} />
+        <Route path="/join-club" element={<JoinClubPage />} />
       </Route>
     </Routes>
   );
